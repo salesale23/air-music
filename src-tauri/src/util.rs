@@ -7,7 +7,7 @@ use std::time::Duration;
 use tauri::AppHandle;
 use tokio::sync::Notify;
 
-pub const APP_VERSION: &str = "1.3.3";
+pub const APP_VERSION: &str = "1.3.4";
 const EVENT_LOG_LIMIT: usize = 1000;
 
 struct EventLog {

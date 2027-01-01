@@ -399,6 +399,22 @@
 }
 
 .rd-greeting-glow {
+  position: absolute;
+  /* The bloom is laid out smaller than the greeting (by the breathe
+     animation's largest scale, 1.12 x 1.04) and its gradient is enlarged to
+     match, so the light looks the same at every moment yet never reaches past
+     the paragraph - it can't be clipped into an edge or inflate the text's
+     measured overflow. The gradient fades to full transparency well inside
+     the stage, so it blends into the page in light and dark. */
+  inset: 1.923% 5.357%;
+  z-index: -10;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 67.2% 58.24% at 50% 50%,
+    var(--rd-accent) 0%,
+    transparent 72%
+  );
+  opacity: 0.25;
   animation: rd-glow-breathe 5.5s ease-in-out infinite;
 }
 

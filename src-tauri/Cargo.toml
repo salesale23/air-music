@@ -1,6 +1,6 @@
 [package]
 name = "air-desktop"
-version = "1.3.3"
+version = "1.3.4"
 description = "Air - desktop music player (Tauri backend)"
 authors = ["Air"]
 edition = "2021"

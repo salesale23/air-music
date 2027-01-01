@@ -115,6 +115,7 @@ pub fn create_main_window(app: &AppHandle, state: &AppState) -> tauri::Result<We
         .shadow(false)
         .center()
         .visible(true)
+        .maximized(true)
         .initialization_script(&boot);
     #[cfg(windows)]
     {
@@ -128,7 +129,10 @@ pub fn create_main_window(app: &AppHandle, state: &AppState) -> tauri::Result<We
         builder = builder.inner_size(w.max(1100.0), h.max(705.0)).position(x, y);
     }
     let window = builder.build()?;
-    if prefs.maximized {
+    // Air opens filling the screen on every launch (see the .maximized(true)
+    // above). Leaving the maximized state afterwards works as usual through
+    // the title bar button and the window: routes.
+    if !window.is_maximized().unwrap_or(false) {
         let _ = window.maximize();
     }
     Ok(window)

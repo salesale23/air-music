@@ -19,7 +19,7 @@ const STAGE_CLASS =
 const BOX_CLASS =
   "pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden";
 const TEXT_CLASS =
-  "rd-greeting m-0 w-full text-center font-rd-display font-bold rd-wide text-rd-on-surface select-none [text-wrap:balance]";
+  "rd-greeting m-0 text-center font-rd-display font-bold rd-wide text-rd-on-surface select-none [text-wrap:balance]";
 // one unit per word: words never split (so a line can't start with a comma or
 // similar), and only a word wider than the whole stage breaks inside itself
 // rd-greeting-word: the word rises out of a blur, one word after another
@@ -28,8 +28,9 @@ const TEXT_CLASS =
 const WORD_CLASS =
   "rd-greeting-word inline-block max-w-full [overflow-wrap:anywhere]";
 // rd-greeting-glow: the soft accent light behind the words breathes slowly
-const GLOW_CLASS =
-  "rd-greeting-glow pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[0.55em] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rd-accent opacity-25 blur-3xl";
+// (globals.css draws it as a radial bloom that fades to transparent inside
+// the stage, so no edge or rectangle is visible behind the greeting)
+const GLOW_CLASS = "rd-greeting-glow";
 
 // The greeting entrance reads as one slow arrival: the first word starts almost
 // at once and the last word settles at GREETING_TOTAL_MS. With two or more
@@ -59,6 +60,8 @@ const MAX_FONT_PX = 112;
 // inside its cell; it still grows and shrinks with the cell and the name.
 const FIT_SCALE = 0.88;
 const FIT_TOLERANCE_PX = 0.5;
+// .rd-wide draws the greeting 8% wider around its centre (globals.css).
+const WIDE_SCALE = 1.08;
 
 /**
  * Big hero greeting that always fits its cell: the largest font size (up to
@@ -76,16 +79,22 @@ function GreetingDisplay({ text, className = "" }: GreetingDisplayProps) {
     const box = boxRef.current;
     const node = textRef.current;
     if (!box || !node) return;
-    const maxWidth = box.clientWidth;
+    const boxWidth = box.clientWidth;
     const maxHeight = box.clientHeight;
-    if (maxWidth <= 0 || maxHeight <= 0) return;
+    if (boxWidth <= 0 || maxHeight <= 0) return;
+
+    // The paragraph is drawn WIDE_SCALE wider than its layout box, so it is
+    // laid out narrower than the stage: the widened text then stays inside
+    // the stage at every window size and no edge letter is clipped.
+    const maxWidth = Math.max(0, (boxWidth - FIT_TOLERANCE_PX) / WIDE_SCALE);
+    node.style.width = `${maxWidth}px`;
 
     const fitsAt = (size: number) => {
       node.style.fontSize = `${size}px`;
       node.style.lineHeight = `${LINE_HEIGHT}`;
       return (
         node.scrollHeight <= maxHeight + FIT_TOLERANCE_PX &&
-        node.scrollWidth <= maxWidth + FIT_TOLERANCE_PX
+        node.scrollWidth <= node.clientWidth + 1
       );
     };
 
@@ -150,7 +159,11 @@ function GreetingDisplay({ text, className = "" }: GreetingDisplayProps) {
           ref={textRef}
           aria-live="polite"
           className={TEXT_CLASS}
-          style={{ fontSize: MIN_FONT_PX, lineHeight: LINE_HEIGHT }}
+          style={{
+            width: `calc(100% / ${WIDE_SCALE})`,
+            fontSize: MIN_FONT_PX,
+            lineHeight: LINE_HEIGHT,
+          }}
         >
           <span aria-hidden="true" className={GLOW_CLASS} />
           {words.map((word, index) => (
