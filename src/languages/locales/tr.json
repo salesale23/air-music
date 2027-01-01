@@ -1154,7 +1154,7 @@
       },
       "show_download_button": {
         "title": "“Download Air” düğmesi",
-        "description": "Uygulamayı indirmek için localhost:3000'a giden bir düğme ekler."
+        "description": "Uygulamayı indirmek için github.com/salesale23/air-music adresine giden bir düğme ekler."
       },
       "status": {
         "connected": "Discord'a bağlı ({user})",

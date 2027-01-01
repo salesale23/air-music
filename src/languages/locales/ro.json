@@ -1153,7 +1153,7 @@
       },
       "show_download_button": {
         "title": "Buton „Descarcă Air”",
-        "description": "Adaugă un buton interactiv care duce la tryair.fun, de unde poate fi descărcată aplicația."
+        "description": "Adaugă un buton interactiv care duce la github.com/salesale23/air-music, de unde poate fi descărcată aplicația."
       },
       "status": {
         "connected": "Conectat la Discord ({user})",

@@ -1,6 +1,6 @@
 # FAQ and known issues
 
-Answers to the questions that come up most. Still stuck? Air keeps no telemetry, so nothing is sent automatically. Paste the details from the error screen into a message in our Discord: <https://discord.gg/wke57b6BNz>.
+Answers to the questions that come up most. Still stuck? Air keeps no telemetry, so nothing is sent automatically. Paste the details from the error screen into a message in our Discord: <https://discord.gg/Wj4vgmwNWB>.
 
 ## Tracks don't play ("Track unavailable", "track failed")
 

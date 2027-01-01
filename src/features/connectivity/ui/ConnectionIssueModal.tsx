@@ -23,7 +23,7 @@ import {
 } from "../lib/classify";
 
 const SCREEN_FONT = { fontFamily: "var(--font-inter)" } as const;
-const DISCORD_INVITE = "https://discord.gg/wke57b6BNz";
+const DISCORD_INVITE = "https://discord.gg/Wj4vgmwNWB";
 const TELEGRAM_LINK = "http://localhost:3000/telegram";
 const EXTERNAL_TARGET = "_blank";
 const EXTERNAL_FEATURES = "noopener,noreferrer";

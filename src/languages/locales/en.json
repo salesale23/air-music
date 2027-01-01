@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "Button to get Air",
-        "description": "Add a button linking to tryair.fun to download the app."
+        "description": "Add a button linking to github.com/salesale23/air-music to download the app."
       },
       "status": {
         "connected": "Linked to Discord ({user})",

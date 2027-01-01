@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "“Laai Air af”-knoppie",
-        "description": "Voeg ’n knoppie by wat na tryair.fun skakel om die toep af te laai."
+        "description": "Voeg ’n knoppie by wat na github.com/salesale23/air-music skakel om die toep af te laai."
       },
       "status": {
         "connected": "Aan Discord gekoppel ({user})",

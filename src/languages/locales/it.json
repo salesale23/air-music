@@ -1154,7 +1154,7 @@
       },
       "show_download_button": {
         "title": "Pulsante “Download Air”",
-        "description": "Aggiunge un pulsante che porta a localhost:3000 per scaricare l'app."
+        "description": "Aggiunge un pulsante che porta a github.com/salesale23/air-music per scaricare l'app."
       },
       "status": {
         "connected": "Connesso a Discord ({user})",

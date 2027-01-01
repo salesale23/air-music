@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "“Download Air”按钮",
-        "description": "添加按钮，链接到 tryair.fun 下载应用。"
+        "description": "添加按钮，链接到 github.com/salesale23/air-music 下载应用。"
       },
       "status": {
         "connected": "已连接到 Discord（{user}）",

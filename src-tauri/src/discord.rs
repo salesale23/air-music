@@ -7,9 +7,10 @@ use std::time::{Duration, Instant};
 const APP_ID: &str = "1586047123546177729";
 const APP_NAME: &str = "Air";
 const LOGO: &str = "air_logo";
-/// Same endpoints the old Electron build used for the presence links.
+/// Base URL for the "Listen on Air" and profile buttons in the presence.
 const SHARE_ORIGIN: &str = "http://localhost:3000";
-const DOWNLOAD_LINK: &str = "https://localhost:3000";
+/// "Button to get Air" / "Download Air" opens the app's GitHub page.
+const DOWNLOAD_LINK: &str = "https://github.com/salesale23/air-music";
 const TEXT_CAP: usize = 128;
 const PARTY_CAP: usize = 128;
 const BUTTON_CAP: usize = 2;

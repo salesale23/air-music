@@ -35,4 +35,4 @@ We may update these terms. Continued use after an update means you accept the ne
 
 ## Contact
 
-Questions: email airmusictaste@gmail.com or join our Discord at <https://discord.gg/wke57b6BNz>.
+Questions: email airmusictaste@gmail.com or join our Discord at <https://discord.gg/Wj4vgmwNWB>.

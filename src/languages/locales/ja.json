@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "「Airをダウンロード」ボタン",
-        "description": "アプリをダウンロードできるtryair.funへのリンクボタンを追加します。"
+        "description": "アプリをダウンロードできるgithub.com/salesale23/air-musicへのリンクボタンを追加します。"
       },
       "status": {
         "connected": "Discordに接続済み（{user}）",

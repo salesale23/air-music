@@ -1158,7 +1158,7 @@
       },
       "show_download_button": {
         "title": "Przycisk „Download Air”",
-        "description": "Dodaje przycisk prowadzący do localhost:3000, żeby pobrać aplikację."
+        "description": "Dodaje przycisk prowadzący do github.com/salesale23/air-music, żeby pobrać aplikację."
       },
       "status": {
         "connected": "Połączono z Discordem ({user})",

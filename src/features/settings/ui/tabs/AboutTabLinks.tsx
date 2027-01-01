@@ -15,7 +15,7 @@ const LINK_BUTTON_CLASS =
 const ABOUT_LINKS: ReadonlyArray<AboutLink> = [
   {
     id: "discord",
-    url: "https://discord.gg/wke57b6BNz",
+    url: "https://discord.gg/Wj4vgmwNWB",
     labelKey: "settings.about.discord",
   },
   {

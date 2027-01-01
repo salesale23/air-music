@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "„Air letöltése” gomb",
-        "description": "Interaktív gomb, amely a tryair.fun oldalra mutat az alkalmazás letöltéséhez."
+        "description": "Interaktív gomb, amely a github.com/salesale23/air-music oldalra mutat az alkalmazás letöltéséhez."
       },
       "status": {
         "connected": "Csatlakozva a Discordhoz ({user})",

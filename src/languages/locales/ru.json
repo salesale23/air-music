@@ -1168,7 +1168,7 @@
       },
       "show_download_button": {
         "title": "Кнопка «Download Air»",
-        "description": "Добавлять интерактивную кнопку со ссылкой на localhost:3000 для загрузки приложения."
+        "description": "Добавлять интерактивную кнопку со ссылкой на github.com/salesale23/air-music для загрузки приложения."
       },
       "status": {
         "connected": "Подключено к Discord ({user})",

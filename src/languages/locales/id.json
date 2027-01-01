@@ -1153,7 +1153,7 @@
       },
       "show_download_button": {
         "title": "Tombol 'Download Air'",
-        "description": "Tambahkan tombol interaktif yang menautkan ke localhost:3000 untuk mengunduh aplikasi."
+        "description": "Tambahkan tombol interaktif yang menautkan ke github.com/salesale23/air-music untuk mengunduh aplikasi."
       },
       "status": {
         "connected": "Terhubung ke Discord ({user})",

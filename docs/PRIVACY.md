@@ -72,4 +72,4 @@ Deleting goes through Air's delete-account function on Supabase, which was check
 
 ## Contact
 
-Questions, requests or complaints: email airmusictaste@gmail.com or use our Discord at <https://discord.gg/wke57b6BNz>.
+Questions, requests or complaints: email airmusictaste@gmail.com or use our Discord at <https://discord.gg/Wj4vgmwNWB>.

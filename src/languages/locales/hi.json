@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "“Download Air” बटन",
-        "description": "ऐप डाउनलोड करने के लिए tryair.fun का लिंक देने वाला बटन जोड़ें।"
+        "description": "ऐप डाउनलोड करने के लिए github.com/salesale23/air-music का लिंक देने वाला बटन जोड़ें।"
       },
       "status": {
         "connected": "Discord से कनेक्ट है ({user})",

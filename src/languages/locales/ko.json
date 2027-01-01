@@ -1165,7 +1165,7 @@
       },
       "show_download_button": {
         "title": "“Air 다운로드” 버튼",
-        "description": "앱을 다운로드할 수 있는 tryair.fun 링크 버튼을 추가합니다."
+        "description": "앱을 다운로드할 수 있는 github.com/salesale23/air-music 링크 버튼을 추가합니다."
       },
       "status": {
         "connected": "Discord에 연결됨 ({user})",
