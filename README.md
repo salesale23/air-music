@@ -8,8 +8,8 @@ Latest release: **1.3.3** — see [all releases](https://github.com/salesale23/a
 
 | Platform | Download |
 |---|---|
-| Windows (x64) | [Air_1.3.3_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest/download/Air_1.3.3_x64-setup.exe) |
-| Linux (x64) | [Air_1.3.3_amd64.AppImage](https://github.com/salesale23/air-music/releases/latest/download/Air_1.3.3_amd64.AppImage) |
+| Windows (x64) | [Air_1.3.3_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest) |
+| Linux (x64) | [Air_1.3.3_amd64.AppImage](https://github.com/salesale23/air-music/releases/latest) |
 
 Air updates itself from these releases (Windows and Linux), so you only need to install it once.
 
@@ -17,7 +17,7 @@ Air updates itself from these releases (Windows and Linux), so you only need to 
 
 Needs Windows 10 or 11 (x64). The WebView2 runtime it uses is already installed on both.
 
-1. Download [Air_1.3.3_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest/download/Air_1.3.3_x64-setup.exe) and run it.
+1. Download [Air_1.3.3_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest) and run it.
 2. If Windows SmartScreen shows **"Windows protected your PC"**, click **More info**, then **Run anyway**. The installer is not code-signed, so Windows shows this warning for an unrecognised app.
 3. Follow the installer, then open Air from the Start menu or desktop shortcut.
 
