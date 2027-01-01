@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "youtube-worker",
+  "description": "Lets the hidden youtube.com worker page call the app's air_invoke routes (PO tokens, TV session, n signatures, player eval). It gets no window or plugin permissions.",
+  "windows": [
+    "youtube-worker"
+  ],
+  "remote": {
+    "urls": [
+      "https://www.youtube.com/*"
+    ]
+  },
+  "permissions": [
+    "allow-air-invoke"
+  ]
+}

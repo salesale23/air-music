@@ -1,0 +1,1519 @@
+@import "tailwindcss";
+
+/* Inter is the only family in the app: the variable cut with weight 100-900 and
+   optical size 14-32, covering Latin, Latin Extended, Greek and Cyrillic (CJK
+   and other scripts fall back to the system font). Width is fixed, so display
+   titles get their expanded look from the .rd-wide scale below. */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@property --fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 14px;
+}
+@property --fade-t {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --fade-b {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
+:root,
+:root[data-theme="light"],
+:root.light {
+  --login-backdrop: rgb(20 20 23);
+  --login-glow: rgb(75 82 114);
+  --login-glow-secondary: rgb(63 69 96);
+  --bg-canvas: rgb(244 244 247);
+  --bg-surface: rgb(255 255 255);
+  --bg-primary: rgb(250 250 252);
+  --bg-elevated: rgb(236 236 241);
+  --bg-panel: rgb(236 236 241);
+  --bg-overlay: rgb(245 245 247 / 0.96);
+  --bg-toolbox: rgb(0 0 0 / 0.04);
+  --bg-toolbox-active: rgb(0 0 0 / 0.08);
+  --bg-glass: rgb(255 255 255 / 0.55);
+  --border-toolbox-divider: rgb(0 0 0 / 0.1);
+
+  --border-primary: rgb(228 228 231);
+  --border-secondary: rgb(212 212 216);
+  --border-tertiary: rgb(161 161 170);
+  --border-white-alpha-14: rgb(0 0 0 / 0.06);
+  --border-white-alpha-33: rgb(0 0 0 / 0.14);
+
+  --text-primary: rgb(24 24 27);
+  --text-secondary: rgb(0 0 0 / 0.65);
+  --text-tertiary: rgb(0 0 0 / 0.45);
+
+  --accent-primary: rgb(96 60 226);
+  --accent-secondary: rgb(148 125 255);
+  --accent-tertiary: rgb(94 57 224);
+  --accent-warning: rgb(217 119 6);
+
+  /* the brand pistachio, darkened on light so fills contrast with white
+     surfaces; brand-text is the deeper tone for logo, icons and labels */
+  --accent-brand: rgb(96 60 226);
+  --accent-brand-text: rgb(96 60 226);
+
+  --btn-primary-bg: var(--accent-brand);
+  --btn-primary-text: rgb(16 20 13);
+
+  /* shared design tokens */
+  --fill-subtle: rgb(0 0 0 / 0.03);
+  --fill: rgb(0 0 0 / 0.05);
+  --fill-hover: rgb(0 0 0 / 0.08);
+  --fill-strong: rgb(0 0 0 / 0.1);
+  --surface-glass: rgb(245 245 247 / 0.92);
+
+  --radius-xs: 4px;
+  --radius-lg: 10;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --bg-canvas: rgb(7 7 9);
+    --bg-surface: rgb(10 10 13);
+    --bg-primary: rgb(10 10 13);
+    --bg-elevated: rgb(18 18 22);
+    --bg-panel: rgb(24 24 30);
+    --bg-overlay: rgb(10 10 10 / 0.96);
+    --bg-toolbox: rgb(255 255 255 / 0.04);
+    --bg-toolbox-active: rgb(255 255 255 / 0.09);
+    --bg-glass: rgb(70 70 70 / 0.2);
+    --border-toolbox-divider: rgb(255 255 255 / 0.1);
+
+    --border-primary: rgb(39 39 48);
+    --border-secondary: rgb(32 32 40);
+    --border-tertiary: rgb(42 42 52);
+    --border-white-alpha-14: rgb(
+      255 255 255 / 0.08
+    ); /* white at eight percent, approximating the original hex alpha */
+    --border-white-alpha-33: rgb(
+      255 255 255 / 0.2
+    ); /* white at twenty percent */
+
+    --text-primary: rgb(255 255 255);
+    --text-secondary: rgb(255 255 255 / 0.7);
+    --text-tertiary: rgb(255 255 255 / 0.45);
+
+    --accent-primary: rgb(148 125 255);
+    --accent-secondary: rgb(202 190 255);
+    --accent-tertiary: rgb(179 166 255);
+    --accent-warning: rgb(255 222 158);
+
+    --accent-brand: rgb(148 125 255);
+    --accent-brand-text: rgb(148 125 255);
+
+    --btn-primary-bg: var(--accent-brand);
+    --btn-primary-text: rgb(16 20 13);
+
+    --fill-subtle: rgb(255 255 255 / 0.04);
+    --fill: rgb(255 255 255 / 0.07);
+    --fill-hover: rgb(255 255 255 / 0.1);
+    --fill-strong: rgb(255 255 255 / 0.14);
+    --surface-glass: rgb(18 18 22 / 0.92);
+  }
+}
+
+:root[data-theme="dark"],
+:root.dark,
+[data-theme="dark"],
+.dark {
+  --bg-canvas: rgb(7 7 9);
+  --bg-surface: rgb(10 10 13);
+  --bg-primary: rgb(10 10 13);
+  --bg-elevated: rgb(18 18 22);
+  --bg-panel: rgb(24 24 30);
+  --bg-overlay: rgb(10 10 10 / 0.96);
+  --bg-toolbox: rgb(255 255 255 / 0.04);
+  --bg-toolbox-active: rgb(255 255 255 / 0.09);
+  --bg-glass: rgb(70 70 70 / 0.2);
+  --border-toolbox-divider: rgb(255 255 255 / 0.1);
+
+  --border-primary: rgb(39 39 48);
+  --border-secondary: rgb(32 32 40);
+  --border-tertiary: rgb(42 42 52);
+  --border-white-alpha-14: rgb(255 255 255 / 0.08);
+  --border-white-alpha-33: rgb(255 255 255 / 0.2);
+
+  --text-primary: rgb(255 255 255);
+  --text-secondary: rgb(255 255 255 / 0.7);
+  --text-tertiary: rgb(255 255 255 / 0.45);
+
+  --accent-primary: rgb(148 125 255);
+  --accent-secondary: rgb(202 190 255);
+  --accent-tertiary: rgb(179 166 255);
+  --accent-warning: rgb(255 222 158);
+
+  --accent-brand: rgb(148 125 255);
+  --accent-brand-text: rgb(148 125 255);
+
+  --btn-primary-bg: var(--accent-brand);
+  --btn-primary-text: rgb(16 20 13);
+
+  --fill-subtle: rgb(255 255 255 / 0.04);
+  --fill: rgb(255 255 255 / 0.07);
+  --fill-hover: rgb(255 255 255 / 0.1);
+  --fill-strong: rgb(255 255 255 / 0.14);
+  --surface-glass: rgb(18 18 22 / 0.92);
+}
+
+
+/* ---------------------------------------------------------------------------
+   Redesign tokens (mockup design system, Inter edition): accent #B873FF, Inter
+   for every label, heading and "mono" detail. Prefixed rd- so they never
+   collide with the existing app tokens while screens are migrated one at a
+   time.
+   --------------------------------------------------------------------------- */
+:root,
+:root[data-theme="light"],
+:root.light {
+  /* read from script too (the wave glyph canvas), so it lives on :root */
+  --rd-accent: #b873ff;
+  --rd-surface: #f7f6fc;
+  --rd-surface-lowest: #ffffff;
+  --rd-surface-low: #f0eefa;
+  --rd-surface-container: #e7e4f5;
+  --rd-surface-high: #ddd8f0;
+  --rd-surface-highest: #d1cae8;
+  --rd-on-surface: #161229;
+  --rd-on-surface-variant: #554f73;
+  --rd-outline: #726b94;
+  --rd-outline-variant: #d6d0eb;
+  --rd-primary: #161229;
+  --rd-on-primary: #f4f3ff;
+  --rd-primary-container: #e9e4fa;
+  --rd-on-primary-container: #161229;
+  --rd-secondary: #7e22ce;
+  --rd-on-secondary: #ffffff;
+  --rd-secondary-container: #f3e8ff;
+  --rd-on-secondary-container: #4c1d95;
+  --rd-error: #ba1a1a;
+  --rd-on-error: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --rd-surface: #090812;
+    --rd-surface-lowest: #06050d;
+    --rd-surface-low: #100e20;
+    --rd-surface-container: #16132b;
+    --rd-surface-high: #1e1a38;
+    --rd-surface-highest: #28224a;
+    --rd-on-surface: #f4f3ff;
+    --rd-on-surface-variant: #b8b3d8;
+    --rd-outline: #7a7399;
+    --rd-outline-variant: #2b254a;
+    --rd-primary: #f4f3ff;
+    --rd-on-primary: #090812;
+    --rd-primary-container: #262044;
+    --rd-on-primary-container: #f4f3ff;
+    --rd-secondary: #c084fc;
+    --rd-on-secondary: #1a0833;
+    --rd-secondary-container: #2d1f4e;
+    --rd-on-secondary-container: #e9d5ff;
+    --rd-error: #ffb4ab;
+    --rd-on-error: #690005;
+  }
+}
+
+:root[data-theme="dark"],
+:root.dark,
+[data-theme="dark"],
+.dark {
+  --rd-surface: #090812;
+  --rd-surface-lowest: #06050d;
+  --rd-surface-low: #100e20;
+  --rd-surface-container: #16132b;
+  --rd-surface-high: #1e1a38;
+  --rd-surface-highest: #28224a;
+  --rd-on-surface: #f4f3ff;
+  --rd-on-surface-variant: #b8b3d8;
+  --rd-outline: #7a7399;
+  --rd-outline-variant: #2b254a;
+  --rd-primary: #f4f3ff;
+  --rd-on-primary: #090812;
+  --rd-primary-container: #262044;
+  --rd-on-primary-container: #f4f3ff;
+  --rd-secondary: #c084fc;
+  --rd-on-secondary: #1a0833;
+  --rd-secondary-container: #2d1f4e;
+  --rd-on-secondary-container: #e9d5ff;
+  --rd-error: #ffb4ab;
+  --rd-on-error: #690005;
+}
+
+@theme inline {
+  --color-rd-surface: var(--rd-surface);
+  --color-rd-surface-lowest: var(--rd-surface-lowest);
+  --color-rd-surface-low: var(--rd-surface-low);
+  --color-rd-surface-container: var(--rd-surface-container);
+  --color-rd-surface-high: var(--rd-surface-high);
+  --color-rd-surface-highest: var(--rd-surface-highest);
+  --color-rd-on-surface: var(--rd-on-surface);
+  --color-rd-on-surface-variant: var(--rd-on-surface-variant);
+  --color-rd-outline: var(--rd-outline);
+  --color-rd-outline-variant: var(--rd-outline-variant);
+  --color-rd-primary: var(--rd-primary);
+  --color-rd-on-primary: var(--rd-on-primary);
+  --color-rd-primary-container: var(--rd-primary-container);
+  --color-rd-on-primary-container: var(--rd-on-primary-container);
+  --color-rd-secondary: var(--rd-secondary);
+  --color-rd-on-secondary: var(--rd-on-secondary);
+  --color-rd-secondary-container: var(--rd-secondary-container);
+  --color-rd-on-secondary-container: var(--rd-on-secondary-container);
+  --color-rd-error: var(--rd-error);
+  --color-rd-on-error: var(--rd-on-error);
+  --color-rd-accent: #b873ff;
+  --color-rd-accent-dim: #7e22ce;
+  --color-rd-success: #34d399;
+  --color-rd-warning: #c084fc;
+
+  --radius-rd-sm: 4px;
+  --radius-rd: 8px;
+  --radius-rd-md: 10px;
+  --radius-rd-lg: 14px;
+  --radius-rd-xl: 18px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 32px;
+
+  --font-rd-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-rd-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-rd-display-lg: 48px;
+  --text-rd-display-lg--line-height: 54px;
+  --text-rd-display-lg--letter-spacing: -1px;
+  --text-rd-display-lg--font-weight: 700;
+  --text-rd-headline-lg: 28px;
+  --text-rd-headline-lg--line-height: 34px;
+  --text-rd-headline-lg--letter-spacing: -0.4px;
+  --text-rd-headline-lg--font-weight: 700;
+  --text-rd-headline-md: 22px;
+  --text-rd-headline-md--line-height: 28px;
+  --text-rd-headline-md--letter-spacing: -0.25px;
+  --text-rd-headline-md--font-weight: 700;
+  --text-rd-title-md: 16px;
+  --text-rd-title-md--line-height: 22px;
+  --text-rd-title-md--font-weight: 600;
+  --text-rd-body-md: 14px;
+  --text-rd-body-md--line-height: 20px;
+  --text-rd-body-md--font-weight: 400;
+  --text-rd-label-lg: 14px;
+  --text-rd-label-lg--line-height: 18px;
+  --text-rd-label-lg--letter-spacing: 0.1px;
+  --text-rd-label-lg--font-weight: 600;
+  --text-rd-label-sm: 12px;
+  --text-rd-label-sm--line-height: 16px;
+  --text-rd-label-sm--letter-spacing: 0.25px;
+  --text-rd-label-sm--font-weight: 500;
+  --text-rd-mono-sm: 12px;
+  --text-rd-mono-sm--line-height: 16px;
+  --text-rd-mono-sm--font-weight: 400;
+
+  --ease-rd-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-rd-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Expanded display cut. The bundled InterVariable.woff2 has no width axis, so
+   big titles (hero, section headings, brand) get their expanded proportions by
+   drawing 8% wider around their own start edge; the greeting overrides the
+   origin to stay centred. */
+.rd-wide {
+  scale: 1.08 1;
+  transform-origin: left center;
+}
+
+/* the centred hero greeting widens around its middle so it stays centred */
+.rd-greeting.rd-wide {
+  transform-origin: center center;
+}
+
+/* The home hero greeting: every word rises out of a soft blur in turn when
+   the greeting mounts or changes (the paragraph is keyed by its text, so a
+   new greeting replays the sequence), while the accent glow behind it
+   breathes slowly. The wrapper keeps its own .rd-wide scale untouched. */
+@keyframes rd-word-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0.42em, 0) scale(0.94);
+    filter: blur(0.14em);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes rd-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.2;
+    scale: 0.9 0.84;
+  }
+  50% {
+    opacity: 0.42;
+    scale: 1.12 1.04;
+  }
+}
+
+/* Timing comes from GreetingDisplay (about four seconds end to end, split
+   across the words); the ease is a gentle ease-out so the rise stays visible
+   for most of each word's turn instead of landing in the first moments. */
+.rd-greeting-word {
+  animation: rd-word-in var(--rd-word-dur, 2000ms) cubic-bezier(0.22, 0.61, 0.36, 1)
+    both;
+  animation-delay: calc(
+    var(--rd-word, 0) * var(--rd-word-step, 1880ms) + var(--rd-word-delay, 120ms)
+  );
+}
+
+.rd-greeting-glow {
+  animation: rd-glow-breathe 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-greeting-word,
+  .rd-greeting-glow {
+    animation: none;
+  }
+}
+
+/* gradient cover tiles for the Library shelves (liked, cached, local) */
+.rd-tile-liked {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(168, 85, 247, 0.3) 0%,
+    rgba(76, 29, 149, 0.5) 60%,
+    #16132b 100%
+  );
+}
+
+.rd-tile-cached {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(192, 132, 252, 0.22) 0%,
+    rgba(45, 31, 78, 0.65) 60%,
+    #16132b 100%
+  );
+}
+
+.rd-tile-device {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(52, 211, 153, 0.2) 0%,
+    rgba(22, 36, 56, 0.55) 60%,
+    #16132b 100%
+  );
+}
+
+/* soft purple wash behind hero areas */
+.rd-wash {
+  background: radial-gradient(
+    ellipse 65% 50% at 65% 0%,
+    rgba(168, 85, 247, 0.14) 0%,
+    rgba(126, 34, 206, 0.06) 45%,
+    transparent 80%
+  );
+}
+
+@theme inline {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-bg-toolbox: var(--bg-toolbox);
+  --color-bg-toolbox-active: var(--bg-toolbox-active);
+  --color-bg-glass: var(--bg-glass);
+  --color-border-toolbox-divider: var(--border-toolbox-divider);
+
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-tertiary: var(--border-tertiary);
+  --color-border-alpha-14: var(--border-white-alpha-14);
+  --color-border-alpha-33: var(--border-white-alpha-33);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-accent-warning: var(--accent-warning);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-brand-text: var(--accent-brand-text);
+
+  --color-btn-primary-bg: var(--btn-primary-bg);
+  --color-btn-primary-text: var(--btn-primary-text);
+
+  --color-fill-subtle: var(--fill-subtle);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-fill-strong: var(--fill-strong);
+  --color-surface-glass: var(--surface-glass);
+
+  --color-login-backdrop: var(--login-backdrop);
+  --color-login-glow: var(--login-glow);
+  --color-login-glow-secondary: var(--login-glow-secondary);
+
+  /* older steps still referenced; new work uses control / item / panel */
+  --radius-xs: var(--radius-xs);
+  --radius-lg: var(--radius-lg);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-control: 12px;
+  --radius-item: 16px;
+  --radius-panel: 24px;
+
+  --text-caption: 12px;
+  --text-body: 13px;
+  --text-label: 14px;
+  --text-title: 15px;
+  --text-heading: 18px;
+
+  /* one family for the whole app: legacy font utilities resolve to Inter too */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-inter);
+  --font-montserrat: var(--font-inter);
+  --font-medeo-pixel: var(--font-inter);
+  --font-pixelify: var(--font-inter);
+  --font-playfair: var(--font-inter);
+  --font-barcode: var(--font-inter);
+  --font-broken-fax: var(--font-inter);
+  --font-comic: var(--font-inter);
+}
+
+.font-roboto-flex-heading {
+  font-family: var(--font-inter);
+  font-weight: 700;
+}
+
+html,
+body {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* geometricPrecision keeps glyph positions subpixel and disables hinting in
+     Chromium, so Windows text never snaps onto the pixel grid */
+  text-rendering: geometricPrecision;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  /* suppress synthesized bold and italic for missing weights */
+  font-synthesis: none;
+  accent-color: var(--accent-brand);
+}
+
+input[type="range"] {
+  accent-color: var(--accent-brand);
+}
+
+/* Chrome, Safari and Opera scrollbar removal */
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox and legacy Edge scrollbar removal */
+* {
+  -ms-overflow-style: none; /* legacy Edge */
+  scrollbar-width: none; /* Gecko */
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+  caret-color: var(--accent-brand);
+}
+
+::selection {
+  background-color: var(--accent-brand);
+  color: var(--btn-primary-text);
+  text-decoration: underline 2px
+    color-mix(in srgb, var(--btn-primary-text) 50%, transparent);
+}
+
+/* suppress the native reveal and clear buttons on password inputs in Chromium and IE */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* route change: brief rise and fade along the standard curve. No blur here,
+   because a page-level filter would disable the glass inside while the motion
+   runs. Pages kept alive replay it whenever Activity shows them again, as
+   leaving display: none restarts CSS animations. */
+.page-transition {
+  animation: page-enter 0.2s var(--motion-ease);
+  transform-origin: top center;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+  width: 100%;
+}
+
+/* kept pages (home, library) run only the animation with no lasting transform,
+   so descendants keep their containing block */
+.page-transition-kept {
+  animation: page-enter 0.2s var(--motion-ease);
+  height: 100%;
+  width: 100%;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .page-transition-kept {
+    animation-duration: 1ms;
+  }
+}
+
+.app-shell-enter > * {
+  animation: app-shell-enter 0.2s ease-out;
+}
+
+@keyframes app-shell-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.theme-logo {
+  filter: invert(1) !important;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-logo {
+    filter: invert(1) !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-logo {
+    filter: none !important;
+  }
+}
+:root[data-theme="dark"] .theme-logo {
+  filter: none !important;
+}
+:root[data-theme="light"] .theme-logo {
+  filter: invert(1) !important;
+}
+
+.apple-glass-pill,
+.apple-glass-action,
+.apple-glass-static,
+.apple-glass-pill-dark {
+  background: var(
+    --glass-pill-bg,
+    linear-gradient(135deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0.35) 100%)
+  ) !important;
+  backdrop-filter: blur(var(--glass-blur, 20)) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20)) saturate(160%) !important;
+  border: none !important;
+  color: rgb(255 255 255) !important;
+  box-shadow: none !important;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease !important;
+}
+
+button.apple-glass-pill:hover,
+button.apple-glass-action:hover,
+.apple-glass-action:hover,
+.apple-glass-pill-dark button:hover {
+  background: var(
+    --glass-pill-bg-hover,
+    linear-gradient(135deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.5) 100%)
+  ) !important;
+  color: rgb(255 255 255) !important;
+}
+
+.apple-glass-prominent {
+  background: var(--glass-prominent-bg, rgb(255 255 255)) !important;
+  border: none !important;
+  color: rgb(0 0 0) !important;
+  box-shadow: none !important;
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease !important;
+}
+
+.apple-glass-prominent:hover {
+  background: rgb(240 240 242) !important;
+  color: rgb(0 0 0) !important;
+}
+
+.ambient-wash {
+  background: radial-gradient(
+    ellipse 70% 55% at 65% 0%,
+    rgb(148 125 255 / 0.16) 0%,
+    rgb(96 60 226 / 0.06) 45%,
+    transparent 80%
+  );
+}
+:root:not([data-theme="dark"]) .ambient-wash {
+  background: radial-gradient(
+    ellipse 70% 55% at 65% 0%,
+    rgb(94 57 224 / 0.12) 0%,
+    rgb(148 125 255 / 0.05) 45%,
+    transparent 80%
+  );
+}
+.album-ambient {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(96 60 226 / 0.28) 0%,
+      rgb(148 125 255 / 0.12) 220,
+      transparent 420
+    ),
+    radial-gradient(
+      ellipse 65% 45% at 35% 0%,
+      rgb(148 125 255 / 0.22) 0%,
+      transparent 70%
+    );
+}
+:root:not([data-theme="dark"]) .album-ambient {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(94 57 224 / 0.16) 0%,
+      rgb(148 125 255 / 0.07) 220,
+      transparent 420
+    ),
+    radial-gradient(
+      ellipse 65% 45% at 35% 0%,
+      rgb(94 57 224 / 0.14) 0%,
+      transparent 70%
+    );
+}
+.lyrics-ambient {
+  background:
+    radial-gradient(
+      ellipse 65% 65% at 24% 48%,
+      rgb(148 125 255 / 0.18) 0%,
+      rgb(96 60 226 / 0.07) 42%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 78% 35%,
+      rgb(148 125 255 / 0.09) 0%,
+      transparent 70%
+    );
+}
+:root:not([data-theme="dark"]) .lyrics-ambient {
+  background:
+    radial-gradient(
+      ellipse 65% 65% at 24% 48%,
+      rgb(94 57 224 / 0.13) 0%,
+      rgb(148 125 255 / 0.06) 42%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 78% 35%,
+      rgb(148 125 255 / 0.07) 0%,
+      transparent 70%
+    );
+}
+.tile-liked {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(148 125 255 / 0.35) 0%,
+    rgb(50 36 107 / 0.85) 60%,
+    rgb(24 24 30) 100%
+  );
+}
+:root:not([data-theme="dark"]) .tile-liked {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(148 125 255 / 0.35) 0%,
+    rgb(237 233 254 / 0.95) 65%,
+    rgb(226 226 233) 100%
+  );
+}
+.tile-cached {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(251 191 36 / 0.24) 0%,
+    rgb(72 44 24 / 0.72) 60%,
+    rgb(24 24 30) 100%
+  );
+}
+:root:not([data-theme="dark"]) .tile-cached {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(251 191 36 / 0.24) 0%,
+    rgb(254 243 199 / 0.95) 65%,
+    rgb(236 236 241) 100%
+  );
+}
+.tile-device {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(52 211 153 / 0.22) 0%,
+    rgb(22 54 52 / 0.75) 60%,
+    rgb(24 24 30) 100%
+  );
+}
+:root:not([data-theme="dark"]) .tile-device {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(52 211 153 / 0.26) 0%,
+    rgb(209 250 229 / 0.95) 65%,
+    rgb(236 236 241) 100%
+  );
+}
+
+@keyframes lyric-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.lyric-dot-anim {
+  animation: lyric-dot 800ms ease-in-out infinite;
+}
+
+.lyric-line {
+  --line-scale: 0.96;
+  --line-opacity: 0.35;
+  --line-filter: blur(0.4px);
+  transform: scale(var(--line-scale));
+  opacity: var(--line-opacity);
+  filter: var(--line-filter);
+  transition:
+    transform 320ms var(--motion-ease),
+    opacity 320ms var(--motion-ease),
+    filter 320ms ease,
+    color 320ms ease;
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+}
+
+.lyric-line:not(.lyric-line--active):hover {
+  --line-scale: 0.98;
+  --line-opacity: 0.75;
+  --line-filter: blur(0);
+}
+
+.lyric-line--active {
+  --line-scale: 1.03;
+  --line-opacity: 1;
+  --line-filter: blur(0);
+  cursor: default;
+}
+
+@keyframes skeleton-breathe {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--border-white-alpha-14);
+  animation: skeleton-breathe 2400ms ease-in-out infinite;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-white-alpha-14) 35%,
+    var(--border-white-alpha-33) 50%,
+    var(--border-white-alpha-14) 65%,
+    transparent 100%
+  );
+  animation: skeleton-sweep 2200ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .app-shell-enter > * {
+    animation: none;
+  }
+  .search-popup-enter {
+    animation: none;
+  }
+  .lyric-dot-anim {
+    animation: none;
+    opacity: 0.5;
+  }
+  .skeleton-shimmer {
+    animation: none;
+    opacity: 0.6;
+  }
+  .lyric-line {
+    transition: none;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+body[data-edge-to-edge="true"] {
+  padding: 0 !important;
+}
+
+html[data-hover-reset] [data-window-controls] button:hover {
+  background-color: transparent !important;
+}
+
+@property --lyrics-fog-top {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --lyrics-fog-bottom {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.lyrics-edge-fog {
+  --lyrics-fog-top: 22%;
+  --lyrics-fog-bottom: 26%;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black var(--lyrics-fog-top),
+    black calc(100% - var(--lyrics-fog-bottom)),
+    transparent 100%
+  );
+  transition:
+    --lyrics-fog-top 0.45s var(--motion-ease),
+    --lyrics-fog-bottom 0.45s var(--motion-ease);
+}
+
+.lyrics-edge-fog[data-at-top] {
+  --lyrics-fog-top: 0%;
+}
+
+.lyrics-edge-fog[data-at-bottom] {
+  --lyrics-fog-bottom: 0%;
+}
+
+/* Liquid glass: an optional appearance style that
+   src/shared/lib/liquidGlass.ts applies as data-liquid-glass on <html>.
+   Every rule is gated on :not([data-low-quality=true]) so low quality mode
+   always wins without clearing the saved choice. Shell panes become frosted
+   glass over a soft colour wash; text keeps the theme dark-on-light or
+   light-on-dark pairing so it stays readable above. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"]) {
+  --bg-primary: rgb(255 255 255 / 0.58);
+  --bg-surface: rgb(255 255 255 / 0.5);
+  --bg-panel: rgb(255 255 255 / 0.64);
+  --bg-elevated: rgb(255 255 255 / 0.5);
+  --bg-overlay: rgb(248 248 253 / 0.82);
+  --bg-toolbox: rgb(255 255 255 / 0.34);
+  --bg-toolbox-active: rgb(255 255 255 / 0.7);
+  --surface-glass: rgb(255 255 255 / 0.66);
+  --text-secondary: rgb(24 24 27 / 0.72);
+  --text-tertiary: rgb(24 24 27 / 0.55);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.55) 0%,
+    rgb(255 255 255 / 0) 62%
+  );
+  --glass-edge:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  --glass-shadow: 0 22px 44px -26px rgb(49 30 120 / 0.45);
+  --glass-wash:
+    radial-gradient(
+      58% 68% at 6% 8%,
+      rgb(167 139 250 / 0.62) 0%,
+      rgb(167 139 250 / 0) 64%
+    ),
+    radial-gradient(
+      52% 64% at 94% 6%,
+      rgb(125 211 252 / 0.6) 0%,
+      rgb(125 211 252 / 0) 62%
+    ),
+    radial-gradient(
+      56% 62% at 82% 96%,
+      rgb(249 168 212 / 0.5) 0%,
+      rgb(249 168 212 / 0) 64%
+    ),
+    radial-gradient(
+      48% 58% at 10% 98%,
+      rgb(110 231 183 / 0.45) 0%,
+      rgb(110 231 183 / 0) 62%
+    ),
+    linear-gradient(
+      135deg,
+      rgb(231 228 251) 0%,
+      rgb(237 241 252) 48%,
+      rgb(248 235 245) 100%
+    );
+}
+
+:root[data-liquid-glass="true"]:not([data-low-quality="true"]):is(
+    [data-theme="dark"],
+    .dark
+  ) {
+  --bg-primary: rgb(18 18 30 / 0.62);
+  --bg-surface: rgb(20 20 34 / 0.56);
+  --bg-panel: rgb(30 30 46 / 0.68);
+  --bg-elevated: rgb(255 255 255 / 0.08);
+  --bg-overlay: rgb(10 10 18 / 0.82);
+  --bg-toolbox: rgb(255 255 255 / 0.06);
+  --bg-toolbox-active: rgb(255 255 255 / 0.12);
+  --surface-glass: rgb(24 24 38 / 0.7);
+  --text-secondary: rgb(255 255 255 / 0.8);
+  --text-tertiary: rgb(255 255 255 / 0.6);
+  --glass-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.1) 0%,
+    rgb(255 255 255 / 0) 62%
+  );
+  --glass-edge:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 24px 48px -26px rgb(0 0 0 / 0.75);
+  --glass-wash:
+    radial-gradient(
+      58% 68% at 6% 8%,
+      rgb(124 58 237 / 0.55) 0%,
+      rgb(124 58 237 / 0) 64%
+    ),
+    radial-gradient(
+      52% 64% at 94% 6%,
+      rgb(37 99 235 / 0.48) 0%,
+      rgb(37 99 235 / 0) 62%
+    ),
+    radial-gradient(
+      56% 62% at 82% 96%,
+      rgb(192 38 211 / 0.36) 0%,
+      rgb(192 38 211 / 0) 64%
+    ),
+    radial-gradient(
+      48% 58% at 10% 98%,
+      rgb(13 148 136 / 0.34) 0%,
+      rgb(13 148 136 / 0) 62%
+    ),
+    linear-gradient(
+      135deg,
+      rgb(10 10 23) 0%,
+      rgb(11 16 32) 48%,
+      rgb(21 10 28) 100%
+    );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"]):not(
+      [data-theme="light"]
+    ):not(.light) {
+    --bg-primary: rgb(18 18 30 / 0.62);
+    --bg-surface: rgb(20 20 34 / 0.56);
+    --bg-panel: rgb(30 30 46 / 0.68);
+    --bg-elevated: rgb(255 255 255 / 0.08);
+    --bg-overlay: rgb(10 10 18 / 0.82);
+    --bg-toolbox: rgb(255 255 255 / 0.06);
+    --bg-toolbox-active: rgb(255 255 255 / 0.12);
+    --surface-glass: rgb(24 24 38 / 0.7);
+    --text-secondary: rgb(255 255 255 / 0.8);
+    --text-tertiary: rgb(255 255 255 / 0.6);
+    --glass-sheen: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.1) 0%,
+      rgb(255 255 255 / 0) 62%
+    );
+    --glass-edge:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.18),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    --glass-shadow: 0 24px 48px -26px rgb(0 0 0 / 0.75);
+    --glass-wash:
+      radial-gradient(
+        58% 68% at 6% 8%,
+        rgb(124 58 237 / 0.55) 0%,
+        rgb(124 58 237 / 0) 64%
+      ),
+      radial-gradient(
+        52% 64% at 94% 6%,
+        rgb(37 99 235 / 0.48) 0%,
+        rgb(37 99 235 / 0) 62%
+      ),
+      radial-gradient(
+        56% 62% at 82% 96%,
+        rgb(192 38 211 / 0.36) 0%,
+        rgb(192 38 211 / 0) 64%
+      ),
+      radial-gradient(
+        48% 58% at 10% 98%,
+        rgb(13 148 136 / 0.34) 0%,
+        rgb(13 148 136 / 0) 62%
+      ),
+      linear-gradient(
+        135deg,
+        rgb(10 10 23) 0%,
+        rgb(11 16 32) 48%,
+        rgb(21 10 28) 100%
+      );
+  }
+}
+
+/* The shell behind the panes, but only where it normally paints the canvas so
+   the black fullscreen player remains black. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  .app-shell-enter.bg-bg-canvas {
+  background: var(--glass-wash) !important;
+}
+
+/* Frosted panes: page, rail, player bar, popovers, menus, dialogs and list
+   panels that use surface tokens blur what sits behind them. The prefixed and
+   unprefixed properties deliberately live in separate rules: the CSS minifier
+   drops the unprefixed one when both share a rule. */
+@supports (-webkit-backdrop-filter: none) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"])
+    :is(
+      [class~="bg-bg-primary"],
+      [class~="bg-bg-surface"],
+      [class~="bg-bg-panel"],
+      [class~="bg-bg-panel/85"],
+      [class~="bg-bg-panel/90"],
+      [class~="bg-surface-glass"]
+    ) {
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+  }
+}
+
+@supports (backdrop-filter: none) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"])
+    :is(
+      [class~="bg-bg-primary"],
+      [class~="bg-bg-surface"],
+      [class~="bg-bg-panel"],
+      [class~="bg-bg-panel/85"],
+      [class~="bg-bg-panel/90"],
+      [class~="bg-surface-glass"]
+    ) {
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+}
+
+/* Specular highlight along the top edge plus a soft drop shadow on the three shell panes. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  .app-shell-enter
+  :is([class~="bg-bg-primary"], [class~="bg-bg-surface"]) {
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+}
+
+/* A subtle sheen over floating panels so they read as polished glass. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  :is([class~="bg-bg-panel"], [class~="bg-surface-glass"]) {
+  background-image: var(--glass-sheen);
+}
+
+
+/* Frosted glass (Liquid Glass look) for the redesign tokens.
+   Same toggle as the legacy block above: data-liquid-glass on <html>, skipped
+   in low quality mode. Translucent rd surface tokens let the colour wash and
+   scrolling content show through; the dock and dialogs blur what is behind
+   them, rim highlights and a sheen give the polished edge. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"]) {
+  --rd-surface: rgb(255 255 255 / 0.5);
+  --rd-surface-lowest: rgb(255 255 255 / 0.62);
+  --rd-surface-low: rgb(255 255 255 / 0.36);
+  --rd-surface-container: rgb(255 255 255 / 0.56);
+  --rd-surface-high: rgb(255 255 255 / 0.68);
+  --rd-surface-highest: rgb(255 255 255 / 0.78);
+  --lg-sheen: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.62) 0%,
+    rgb(255 255 255 / 0.14) 34%,
+    rgb(255 255 255 / 0) 58%,
+    rgb(255 255 255 / 0.22) 100%
+  );
+  --lg-rim-top: rgb(255 255 255 / 0.95);
+  --lg-rim-ring: rgb(255 255 255 / 0.55);
+  --lg-rim-bottom: rgb(255 255 255 / 0.4);
+  --lg-shadow: rgb(49 30 120 / 0.42);
+  --lg-wash:
+    radial-gradient(56% 64% at 4% 4%, rgb(167 139 250 / 0.72) 0%, rgb(167 139 250 / 0) 62%),
+    radial-gradient(50% 62% at 96% 2%, rgb(96 200 255 / 0.68) 0%, rgb(96 200 255 / 0) 60%),
+    radial-gradient(54% 60% at 88% 98%, rgb(255 140 200 / 0.6) 0%, rgb(255 140 200 / 0) 62%),
+    radial-gradient(46% 56% at 6% 96%, rgb(80 230 190 / 0.55) 0%, rgb(80 230 190 / 0) 60%),
+    radial-gradient(40% 40% at 50% 50%, rgb(255 236 180 / 0.4) 0%, rgb(255 236 180 / 0) 70%),
+    linear-gradient(135deg, rgb(228 222 252) 0%, rgb(232 240 255) 48%, rgb(250 230 244) 100%);
+}
+
+:root[data-liquid-glass="true"]:not([data-low-quality="true"]):is(
+    [data-theme="dark"],
+    .dark
+  ) {
+  --rd-surface: rgb(22 19 44 / 0.52);
+  --rd-surface-lowest: rgb(10 9 22 / 0.58);
+  --rd-surface-low: rgb(13 11 28 / 0.38);
+  --rd-surface-container: rgb(32 27 62 / 0.56);
+  --rd-surface-high: rgb(42 35 80 / 0.58);
+  --rd-surface-highest: rgb(56 46 102 / 0.62);
+  --lg-sheen: linear-gradient(
+    165deg,
+    rgb(255 255 255 / 0.14) 0%,
+    rgb(255 255 255 / 0.03) 34%,
+    rgb(255 255 255 / 0) 58%,
+    rgb(190 170 255 / 0.08) 100%
+  );
+  --lg-rim-top: rgb(255 255 255 / 0.3);
+  --lg-rim-ring: rgb(255 255 255 / 0.1);
+  --lg-rim-bottom: rgb(190 170 255 / 0.16);
+  --lg-shadow: rgb(0 0 0 / 0.78);
+  --lg-wash:
+    radial-gradient(56% 64% at 4% 4%, rgb(139 92 246 / 0.6) 0%, rgb(139 92 246 / 0) 62%),
+    radial-gradient(50% 62% at 96% 2%, rgb(56 132 255 / 0.55) 0%, rgb(56 132 255 / 0) 60%),
+    radial-gradient(54% 60% at 88% 98%, rgb(217 70 239 / 0.42) 0%, rgb(217 70 239 / 0) 62%),
+    radial-gradient(46% 56% at 6% 96%, rgb(20 184 166 / 0.4) 0%, rgb(20 184 166 / 0) 60%),
+    radial-gradient(40% 40% at 50% 50%, rgb(120 80 255 / 0.24) 0%, rgb(120 80 255 / 0) 70%),
+    linear-gradient(135deg, rgb(10 9 24) 0%, rgb(11 15 34) 48%, rgb(22 10 32) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"]):not(
+      [data-theme="light"]
+    ):not(.light) {
+    --rd-surface: rgb(22 19 44 / 0.52);
+    --rd-surface-lowest: rgb(10 9 22 / 0.58);
+    --rd-surface-low: rgb(13 11 28 / 0.38);
+    --rd-surface-container: rgb(32 27 62 / 0.56);
+    --rd-surface-high: rgb(42 35 80 / 0.58);
+    --rd-surface-highest: rgb(56 46 102 / 0.62);
+    --lg-sheen: linear-gradient(
+      165deg,
+      rgb(255 255 255 / 0.14) 0%,
+      rgb(255 255 255 / 0.03) 34%,
+      rgb(255 255 255 / 0) 58%,
+      rgb(190 170 255 / 0.08) 100%
+    );
+    --lg-rim-top: rgb(255 255 255 / 0.3);
+    --lg-rim-ring: rgb(255 255 255 / 0.1);
+    --lg-rim-bottom: rgb(190 170 255 / 0.16);
+    --lg-shadow: rgb(0 0 0 / 0.78);
+    --lg-wash:
+      radial-gradient(56% 64% at 4% 4%, rgb(139 92 246 / 0.6) 0%, rgb(139 92 246 / 0) 62%),
+      radial-gradient(50% 62% at 96% 2%, rgb(56 132 255 / 0.55) 0%, rgb(56 132 255 / 0) 60%),
+      radial-gradient(54% 60% at 88% 98%, rgb(217 70 239 / 0.42) 0%, rgb(217 70 239 / 0) 62%),
+      radial-gradient(46% 56% at 6% 96%, rgb(20 184 166 / 0.4) 0%, rgb(20 184 166 / 0) 60%),
+      radial-gradient(40% 40% at 50% 50%, rgb(120 80 255 / 0.24) 0%, rgb(120 80 255 / 0) 70%),
+      linear-gradient(135deg, rgb(10 9 24) 0%, rgb(11 15 34) 48%, rgb(22 10 32) 100%);
+  }
+}
+
+/* Vivid wash behind the panes, in place of the solid canvas. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  .app-shell-enter.bg-rd-surface-low {
+  background: var(--lg-wash) !important;
+}
+
+/* Top bar and page: frosted tint with a bright rim and sheen (no blur here:
+   nothing scrolls underneath them, and skipping it keeps scrolling smooth). */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  .app-shell-enter
+  > div
+  > div
+  > header[data-window-drag],
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  .app-shell-enter
+  main {
+  background-image: var(--lg-sheen);
+  box-shadow:
+    inset 0 1px 0 0 var(--lg-rim-top),
+    inset 0 0 0 1px var(--lg-rim-ring),
+    inset 0 -1px 0 0 var(--lg-rim-bottom);
+}
+
+/* Floating dock and tone popover: live blur of the page scrolling underneath,
+   colour boost, sheen and bright refractive rim. The prefixed and unprefixed
+   backdrop-filter live in separate rules so the CSS minifier keeps both. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"]) .rd-glass-dock {
+  background-image: var(--lg-sheen);
+  box-shadow:
+    inset 0 1px 0 0 var(--lg-rim-top),
+    inset 0 0 0 1px var(--lg-rim-ring),
+    inset 0 -1px 0 0 var(--lg-rim-bottom),
+    0 22px 46px -24px var(--lg-shadow);
+}
+
+@supports (-webkit-backdrop-filter: none) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"])
+    .rd-glass-dock {
+    -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.06);
+  }
+}
+
+@supports (backdrop-filter: none) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"])
+    .rd-glass-dock {
+    backdrop-filter: blur(30px) saturate(190%) brightness(1.06);
+  }
+}
+
+/* Dialogs (Settings included): the panel is already bg-surface-glass, so the
+   legacy blur applies; add the shared sheen and rim on top of it. */
+:root[data-liquid-glass="true"]:not([data-low-quality="true"])
+  [data-dialog-container]
+  > div {
+  background-image: var(--lg-sheen);
+  box-shadow:
+    inset 0 1px 0 0 var(--lg-rim-top),
+    inset 0 0 0 1px var(--lg-rim-ring),
+    inset 0 -1px 0 0 var(--lg-rim-bottom),
+    0 30px 80px -30px var(--lg-shadow) !important;
+}
+
+/* Fallback for engines without backdrop-filter (older WebKitGTK / WebKit builds):
+   the wash, frosted tint, sheen and rim highlights stay, but the see-through
+   surfaces are made dense enough to read on their own because nothing behind
+   them is blurred. Engines that support the blur (WebView2 on Windows, WebKitGTK
+   2.46+ with compositing) never match this block, so their look is unchanged. */
+@supports not (
+  (backdrop-filter: none) or (-webkit-backdrop-filter: none)
+) {
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"]) {
+    --rd-surface: rgb(255 255 255 / 0.86);
+    --rd-surface-lowest: rgb(255 255 255 / 0.9);
+    --rd-surface-low: rgb(255 255 255 / 0.8);
+    --rd-surface-container: rgb(255 255 255 / 0.88);
+    --rd-surface-high: rgb(255 255 255 / 0.93);
+    --rd-surface-highest: rgb(255 255 255 / 0.96);
+    --surface-glass: rgb(255 255 255 / 0.95);
+    --bg-primary: rgb(255 255 255 / 0.9);
+    --bg-surface: rgb(255 255 255 / 0.86);
+    --bg-panel: rgb(255 255 255 / 0.92);
+  }
+
+  :root[data-liquid-glass="true"]:not([data-low-quality="true"]):is(
+      [data-theme="dark"],
+      .dark
+    ) {
+    --rd-surface: rgb(24 21 48 / 0.88);
+    --rd-surface-lowest: rgb(12 11 26 / 0.92);
+    --rd-surface-low: rgb(16 14 34 / 0.84);
+    --rd-surface-container: rgb(34 29 66 / 0.9);
+    --rd-surface-high: rgb(44 37 84 / 0.92);
+    --rd-surface-highest: rgb(58 48 106 / 0.94);
+    --surface-glass: rgb(26 26 40 / 0.94);
+    --bg-primary: rgb(20 20 34 / 0.92);
+    --bg-surface: rgb(22 22 38 / 0.9);
+    --bg-panel: rgb(32 32 50 / 0.94);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-liquid-glass="true"]:not([data-low-quality="true"]):not(
+        [data-theme="light"]
+      ):not(.light) {
+      --rd-surface: rgb(24 21 48 / 0.88);
+      --rd-surface-lowest: rgb(12 11 26 / 0.92);
+      --rd-surface-low: rgb(16 14 34 / 0.84);
+      --rd-surface-container: rgb(34 29 66 / 0.9);
+      --rd-surface-high: rgb(44 37 84 / 0.92);
+      --rd-surface-highest: rgb(58 48 106 / 0.94);
+      --surface-glass: rgb(26 26 40 / 0.94);
+      --bg-primary: rgb(20 20 34 / 0.92);
+      --bg-surface: rgb(22 22 38 / 0.9);
+      --bg-panel: rgb(32 32 50 / 0.94);
+    }
+  }
+}
+
+/* Low quality mode: src/shared/lib/lowQuality.ts sets data-low-quality on <html>.
+   Cuts animation, blur, translucency and decoration without touching saved
+   appearance choices, so switching it off restores everything. Transitions
+   shrink to 0.01ms instead of disappearing: several controls rely on
+   transitionend to run their logic. */
+:root[data-low-quality="true"] {
+  --bg-overlay: var(--bg-canvas);
+  --surface-glass: var(--bg-panel);
+  --bg-glass: var(--bg-panel);
+  scroll-behavior: auto !important;
+}
+
+:root[data-low-quality="true"] *,
+:root[data-low-quality="true"] *::before,
+:root[data-low-quality="true"] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+  will-change: auto !important;
+}
+
+/* Tailwind blur utilities: clear only filter, since the dark-mode logo depends on invert. */
+:root[data-low-quality="true"] [class*="blur-"] {
+  filter: none !important;
+}
+
+/* Translucent surface steps fall back to the matching solid panel color for the active theme. */
+:root[data-low-quality="true"]
+  :is([class~="bg-bg-panel/85"], [class~="bg-bg-panel/90"]) {
+  background-color: var(--bg-panel) !important;
+}
+
+:root[data-low-quality="true"]
+  :is([class~="bg-bg-elevated/55"], [class~="bg-bg-elevated/60"]) {
+  background-color: var(--bg-elevated) !important;
+}
+
+:root[data-low-quality="true"]
+  :is([class~="bg-bg-canvas/50"], [class~="bg-bg-surface/75"]) {
+  background-color: var(--bg-canvas) !important;
+}
+
+:root[data-low-quality="true"]
+  :is(
+    .apple-glass-pill,
+    .apple-glass-action,
+    .apple-glass-static,
+    .apple-glass-pill-dark
+  ) {
+  background: rgb(24 24 30) !important;
+}
+
+:root[data-low-quality="true"]
+  :is(
+    button.apple-glass-pill,
+    button.apple-glass-action,
+    .apple-glass-action,
+    .apple-glass-pill-dark button
+  ):hover {
+  background: rgb(38 38 43) !important;
+}
+
+:root[data-low-quality="true"]
+  :is(.ambient-wash, .album-ambient, .lyrics-ambient) {
+  background: none !important;
+}
+
+:root[data-low-quality="true"] :is(.tile-liked, .tile-cached, .tile-device) {
+  background: var(--bg-elevated) !important;
+}
+
+:root[data-low-quality="true"] .lyric-line {
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+:root[data-low-quality="true"] .lyrics-edge-fog {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  transition: none !important;
+}
+
+:root[data-low-quality="true"] .skeleton-shimmer {
+  opacity: 0.6;
+}
+
+:root[data-low-quality="true"] .skeleton-shimmer::after {
+  display: none !important;
+}
+/* Split into separate rules so the CSS minifier preserves the unprefixed
+   property: Tailwind utilities set both, and only the unprefixed one wins in
+   Chromium. They live in the utilities layer because Tailwind's important
+   utilities (such as !backdrop-blur-none) would otherwise beat unlayered
+   important rules. */
+@layer utilities {
+  @supports (backdrop-filter: none) {
+    :root[data-low-quality="true"] *,
+    :root[data-low-quality="true"] *::before,
+    :root[data-low-quality="true"] *::after {
+      backdrop-filter: none !important;
+    }
+  }
+
+  @supports (-webkit-backdrop-filter: none) {
+    :root[data-low-quality="true"] *,
+    :root[data-low-quality="true"] *::before,
+    :root[data-low-quality="true"] *::after {
+      -webkit-backdrop-filter: none !important;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+const PRODUCTION_SHARE_BASE_URL = "http://localhost:3000";
+
+export function resolveShareBaseUrl(configured: string | undefined): string {
+  const clean = configured?.trim().replace(/\/+$/, "");
+  return clean || PRODUCTION_SHARE_BASE_URL;
+}
+
+export const SHARE_BASE_URL = resolveShareBaseUrl(import.meta.env.VITE_SHARE_BASE_URL as string | undefined);
+
+export type ShareEntityType = "artist" | "album" | "playlist" | "track" | "profile";
+
+const SHORT_PREFIXES: Record<ShareEntityType, string> = {
+  profile: "u",
+  artist: "a",
+  album: "al",
+  playlist: "p",
+  track: "t",
+};
+
+export function buildShareUrl(type: ShareEntityType, id: string, base: string = SHARE_BASE_URL): string {
+  const encodedId = encodeURIComponent(id);
+  if (base === PRODUCTION_SHARE_BASE_URL) return `${base}/${SHORT_PREFIXES[type]}/${encodedId}`;
+  return `${base}/${type}?id=${encodedId}`;
+}

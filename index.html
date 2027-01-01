@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" class="antialiased bg-transparent" suppresshydrationwarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air</title>
+    <meta
+      name="description"
+      content="Air - a self-contained music player for YouTube Music and SoundCloud."
+    />
+    <meta property="og:title" content="Air" />
+    <style>
+      :root {
+        /* Bundled Inter (src/assets/fonts, declared in globals.css) is the only
+           family the app uses; the generic fallback applies only while it loads. */
+        --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --font-montserrat-family: var(--font-inter);
+      }
+      html.app-window[data-theme="dark"] #root:empty {
+        background: #000000;
+      }
+      html.app-window #root:empty {
+        background: #e4e4e7;
+        border-radius: 18px;
+      }
+    </style>
+  </head>
+  <body class="h-full w-full bg-transparent overflow-hidden p-1">
+    <script type="module" src="/src/main.tsx"></script>
+    <div id="root" class="h-full w-full"></div>
+  </body>
+</html>

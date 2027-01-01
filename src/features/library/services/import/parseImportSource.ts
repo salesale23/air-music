@@ -1,0 +1,39 @@
+import type { ImportSource } from "@/shared/contracts";
+import { detectImportSource } from "./detectImportSource";
+import {
+  EMPTY_IMPORTED_PLAYLIST_MESSAGE,
+  type ClientImportedPlaylist,
+} from "./importTypes";
+import { normalizeImportUrl } from "./shared/url";
+import { withImportedPlaylistCover } from "./playlistCover";
+import { importAppleMusic } from "./sources/appleMusic/appleMusicSource";
+import { importDeezer } from "./sources/deezerSource";
+import { importSoundCloud } from "./sources/soundcloud/soundcloudSource";
+import { importSpotify } from "./sources/spotify/spotifySource";
+import { importYoutube } from "./sources/youtube/youtubeSource";
+
+type SourceParser = (
+  url: string,
+  signal?: AbortSignal,
+) => Promise<ClientImportedPlaylist>;
+
+const PARSERS: Record<ImportSource, SourceParser> = {
+  youtube: importYoutube,
+  deezer: importDeezer,
+  soundcloud: (url, signal) => importSoundCloud(url, { signal }),
+  spotify: importSpotify,
+  apple_music: importAppleMusic,
+};
+
+export async function parseImportSource(
+  url: string,
+  signal?: AbortSignal,
+): Promise<ClientImportedPlaylist> {
+  const source = detectImportSource(url);
+  signal?.throwIfAborted();
+  const playlist = await PARSERS[source](normalizeImportUrl(url), signal);
+  if (!playlist.tracks.length) {
+    throw new Error(EMPTY_IMPORTED_PLAYLIST_MESSAGE);
+  }
+  return withImportedPlaylistCover(playlist);
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@air/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small JSON and abort-signal helpers shared by Air's catalog packages",
+  "exports": {
+    "./json": "./src/json.ts",
+    "./abort": "./src/abort.ts"
+  },
+  "files": [
+    "src"
+  ]
+}

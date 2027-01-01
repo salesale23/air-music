@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@air/shared/*": ["./packages/shared/src/*"],
+      "@air/soundcloud": ["./packages/soundcloud/src/index.ts"],
+      "@air/ytmusic": ["./packages/ytmusic/src/index.ts"]
+    }
+  },
+  "include": ["src", "packages"],
+  "exclude": ["node_modules", "dist"]
+}

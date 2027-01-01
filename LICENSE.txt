@@ -1,0 +1,130 @@
+Air Source-Available, Non-Commercial License
+Version 1.0 (2027)
+
+Copyright (c) 2027 AirMusic. All rights reserved.
+
+================================================================================
+TERMS FOR USING, CHANGING AND CONTRIBUTING TO AIR
+================================================================================
+
+1. ABOUT THIS LICENSE
+
+   This license covers the Air music app, including its source code, builds,
+   design, artwork and documentation (together, "Air"). The "Owner" is the
+   copyright holder named above. "You" means anyone who gets, reads or uses Air.
+
+   Air's source code may be shown to the public so that people can learn how it
+   works, check it for security problems and help improve it.
+
+   AIR IS SOURCE-AVAILABLE. IT IS NOT OPEN SOURCE AND IT IS NOT PUBLIC DOMAIN.
+   Anything this license does not clearly allow is not allowed.
+
+   "Official Air Services" means the servers, databases, APIs, bots and other
+   online services that the Owner runs or officially approves for Air.
+
+2. PERSONAL USE
+
+   As long as you follow this license, the Owner gives you a free, personal,
+   non-exclusive and non-transferable permission to:
+
+   a) Install and use official versions of Air.
+   b) Read and study the source code.
+   c) Build and run Air on your own devices for private, non-commercial use.
+   d) Change your private copy for testing, fixing or experimenting, as long as
+      it still follows the rules in Section 4.
+
+3. CONTRIBUTIONS
+
+   You may create forks and branches only to prepare changes that you will send
+   to the official Air project, such as bug fixes, new features, translations,
+   performance work or documentation. A public fork made for this purpose must
+   not be used to release Air to other people.
+
+   When you send a contribution, you confirm that:
+
+   a) You made it, or you have the right to share it.
+   b) It does not knowingly break anyone else's rights or license.
+   c) You give the Owner a permanent, worldwide, free and irrevocable right to
+      use, copy, change, share, sublicense and relicense it as part of Air.
+
+   The Owner does not have to accept or use any contribution, and does not have
+   to pay for it.
+
+4. WHAT YOU MAY NOT DO
+
+   Unless the Owner gives you written permission first, you may NOT:
+
+   a) Make money from Air.
+      This includes selling, renting or sublicensing it, putting it behind a
+      subscription, adding ads, or using it in a paid product or service.
+      Only the Owner may accept donations or offer supporter benefits for Air.
+
+   b) Share your own versions.
+      You may not publish, upload, host or hand out builds, installers, copies,
+      modified versions or renamed versions of Air.
+
+   c) Take parts of Air.
+      You may not copy or reuse Air's code, designs, visuals, audio features,
+      lyrics features or other original parts in another app or library.
+
+   d) Use the Air brand.
+      You may not use the Air name, logo or artwork in a way that suggests your
+      project is Air, is approved by the Owner or is connected to Air.
+
+   e) Abuse the Official Air Services.
+      You may not bypass logins, limits or other protections, access another
+      person's account or data, overload the services, or connect a modified
+      version in a way that harms them or their users.
+
+   f) Replace the Official Air Services.
+      You may not copy, imitate or replace them in order to run your own version
+      of Air for other people.
+
+   g) Use tools to get around these rules.
+      Scripts, scrapers, bots and AI coding agents are held to the same rules as
+      the person using them. You may not use them to copy, port, rebrand or
+      build a competing app from Air's code.
+
+5. ACCOUNTS AND DATA
+
+   If you create an Air account, you are responsible for keeping it safe. The
+   Owner may limit, suspend or remove accounts that break this license or put
+   the service or other users at risk. The Owner may also change or stop any
+   online service. Keep your own copy of anything important to you.
+
+6. OTHER SERVICES, MUSIC AND CODE
+
+   Air can work with services run by others, such as YouTube, Spotify,
+   SoundCloud or Discord. Air is not affiliated with or endorsed by them. You
+   must follow their rules when you use them through Air.
+
+   Music, lyrics, covers and other content belong to their owners. This license
+   gives you no rights to that content.
+
+   Third-party code inside Air stays under its own license. If that license
+   conflicts with this one, it applies to that code.
+
+7. ENDING THIS LICENSE
+
+   Your permission ends automatically if you break this license. You must then
+   stop using Air and delete your copies, builds and modified versions. Rights
+   already given for your contributions, and Sections 8 to 10, stay in effect.
+
+8. NEW VERSIONS
+
+   The Owner may publish new versions of this license. Each version of Air is
+   covered by the license that came with it. A new license applies to the
+   version it ships with and to later versions that include it.
+
+9. NO WARRANTY
+
+   AIR IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT ANY WARRANTY, EXPRESS OR
+   IMPLIED. THE OWNER DOES NOT PROMISE THAT AIR WILL WORK WITHOUT ERRORS, STAY
+   ONLINE, KEEP YOUR DATA OR FIT A PARTICULAR PURPOSE.
+
+10. LIMIT OF RESPONSIBILITY
+
+    AS FAR AS THE LAW ALLOWS, THE OWNER AND CONTRIBUTORS ARE NOT RESPONSIBLE
+    FOR ANY LOSS OR DAMAGE THAT COMES FROM AIR OR FROM USING IT, INCLUDING LOST
+    DATA OR LOST PROFITS. NOTHING IN THIS LICENSE REMOVES RIGHTS THAT THE LAW
+    SAYS YOU CANNOT GIVE UP.
