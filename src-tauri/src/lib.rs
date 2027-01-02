@@ -24,6 +24,7 @@ use std::time::Duration;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Manager, State, WindowEvent};
+use tauri_plugin_opener::OpenerExt;
 
 pub struct AppState {
     pub http: reqwest::Client,
@@ -232,6 +233,7 @@ async fn dispatch(app: &AppHandle, state: &AppState, sender: &str, route: &str, 
             | "potoken:http"
             | "potoken:log"
             | "youtube:tv-session"
+            | "youtube:tv-http"
             | "youtube:solve-n"
             | "youtube:player-eval"
     ) {
@@ -248,6 +250,7 @@ async fn dispatch(app: &AppHandle, state: &AppState, sender: &str, route: &str, 
         "net:probe" => Ok(net::probe_network(args).await),
         "net:diagnose" => Ok(net::diagnose_network(args).await),
         "app:get-version" => Ok(json!(util::APP_VERSION)),
+        "app:open-external" => open_external_url(app, args),
         "app:get-launch-at-startup" => {
             // Linux: our own ~/.config/autostart/air.desktop entry (the plugin's auto-launch would
             // register the temporary AppImage mount from current_exe(), which is gone after reboot).
@@ -297,6 +300,22 @@ async fn dispatch(app: &AppHandle, state: &AppState, sender: &str, route: &str, 
             Err(format!("unknown route {}", route))
         }
     }
+}
+
+/// Opens an http(s) or mailto link in the system browser. The WebView ignores window.open
+/// for external targets, so every external link in the UI goes through this route.
+fn open_external_url(app: &AppHandle, args: &[Value]) -> Result<Value, String> {
+    let target = util::arg_str(args, 0);
+    let target = target.trim();
+    let lower = target.to_ascii_lowercase();
+    let allowed = lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:");
+    if !allowed || target.chars().any(|c| c.is_control()) {
+        return Err("app:open-external only opens http, https or mailto links".into());
+    }
+    app.opener()
+        .open_url(target, None::<&str>)
+        .map(|_| json!(true))
+        .map_err(|err| format!("Could not open the link: {}", err))
 }
 
 fn query_param(query: &str, key: &str) -> Option<String> {

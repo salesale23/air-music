@@ -1215,6 +1215,11 @@
       "title": "Niedrige Qualität",
       "description": "Schaltet Animationen, Unschärfe, Transparenz und visuelle Effekte aus, damit Air schneller läuft."
     },
+    "animations": {
+      "title": "Animationen",
+      "description": "Bewegung und Übergänge in Air abspielen.",
+      "paused_by_low_quality": "Solange der Modus „Niedrige Qualität“ an ist, werden Animationen nicht abgespielt."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Eine milchige, durchscheinende Optik für Panels und Leisten. Texte bleiben gut lesbar.",

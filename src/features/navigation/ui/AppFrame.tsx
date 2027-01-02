@@ -20,7 +20,6 @@ import { openRelease as launchRelease } from "@/features/collection/lib/openRele
 import {
   AnimatePresence as Presence,
   motion as M,
-  useReducedMotion as usePrefersReducedMotion,
 } from "framer-motion";
 import {
   Search3Line as IconSearch,
@@ -30,7 +29,7 @@ import RdTopBar from "@/widgets/topbar/ui/RdTopBar";
 import MobileNavBar from "@/widgets/sidebar/ui/AirMobileNav";
 import { HistoryNavIsland as RouteHistoryNav } from "@/widgets/header/ui/HistoryNavIsland";
 import { cn as cx } from "@/shared/lib";
-import { useLowQualityMode as useLowQuality } from "@/shared/lib/lowQuality";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 import { requestOpenProfile as openUserProfile } from "@/shared/utils/openProfile";
 import { formatTrackLength as formatLength } from "@/shared/utils/formatTime";
 import { scrollFadeMask as buildScrollMask } from "@/shared/utils/scrollFadeMask";
@@ -718,7 +717,7 @@ export default function AppFrame({ children }: AppFrameProps) {
   // the search bar background grows out of the sidebar search button and
   // shrinks back into it; the button rect is measured when search opens (from
   // any entry point), relative to the bar, and kept for the exit
-  const calmMotion = usePrefersReducedMotion() || useLowQuality();
+  const calmMotion = !useAnimationsEnabled();
   const morphEnabled = useMotionPrefs((s) => s.popupMorph);
   let motionMode: MotionMode = "slide";
   if (calmMotion) motionMode = "fade";

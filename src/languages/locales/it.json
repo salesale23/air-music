@@ -1216,6 +1216,11 @@
       "title": "Modalità bassa qualità",
       "description": "Disattiva animazioni, sfocatura, trasparenza ed effetti visivi per rendere Air più veloce."
     },
+    "animations": {
+      "title": "Animazioni",
+      "description": "Riproduce movimento e transizioni in Air.",
+      "paused_by_low_quality": "La modalità bassa qualità le disattiva finché è attiva."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Un aspetto smerigliato e traslucido per pannelli e barre. Il testo resta leggibile.",

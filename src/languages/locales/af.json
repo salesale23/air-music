@@ -1227,6 +1227,11 @@
       "title": "Lae kwaliteit-modus",
       "description": "Skak animasies, vervaging, deursigtigheid en visuele effekte af om Air vinniger te laat werk."
     },
+    "animations": {
+      "title": "Animasies",
+      "description": "Speel beweging en oorgange in Air.",
+      "paused_by_low_quality": "Lae kwaliteit-modus skakel dit af terwyl dit aan is."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "'n Matglas-voorkoms vir panele en balke. Teks bly leesbaar.",

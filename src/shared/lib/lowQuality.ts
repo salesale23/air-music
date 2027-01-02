@@ -8,6 +8,25 @@ export const DEFAULT_LOW_QUALITY = false;
 const FLAG_ON = "true";
 const STORAGE_EVENT = "storage";
 
+// The Animations setting also feeds MotionGlobalConfig.skipAnimations, so the
+// animations store takes over the combined flag once it has loaded.
+let motionSync: ((lowQuality: boolean) => void) | null = null;
+
+/** Lets the animations store own the combined MotionGlobalConfig flag. */
+export function registerLowQualityMotionSync(
+  sync: ((lowQuality: boolean) => void) | null,
+): void {
+  motionSync = sync;
+}
+
+function syncMotion(enabled: boolean): void {
+  if (motionSync) {
+    motionSync(enabled);
+  } else {
+    MotionGlobalConfig.skipAnimations = enabled;
+  }
+}
+
 interface LowQualityState {
   /** true when animations, blur, transparency and decorative effects are off */
   lowQuality: boolean;
@@ -30,7 +49,7 @@ function setDocumentFlag(enabled: boolean): void {
  * Loops that already run are stopped by the components that own them.
  */
 export function applyLowQualityPreference(enabled: boolean): void {
-  MotionGlobalConfig.skipAnimations = enabled;
+  syncMotion(enabled);
   if (typeof document === "undefined") return;
   setDocumentFlag(enabled);
 }

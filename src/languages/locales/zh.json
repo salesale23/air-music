@@ -1227,6 +1227,11 @@
       "title": "低质量模式",
       "description": "关闭动画、模糊、透明和视觉效果，让 Air 运行得更快。"
     },
+    "animations": {
+      "title": "动画",
+      "description": "在 Air 中播放动态效果和过渡动画。",
+      "paused_by_low_quality": "开启低质量模式时，动画会暂时关闭。"
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "面板和栏目的磨砂半透明外观。文字依然清晰易读。",

@@ -6,6 +6,8 @@ import ReactDOM from "react-dom/client";
 import "@/shared/lib/lowQuality";
 // Restores the saved Liquid glass preference before the main window renders.
 import "@/shared/lib/liquidGlass";
+// Restores the saved animations preference before either window renders.
+import "@/shared/lib/animations";
 import { initGlobalErrorHandlers } from "@/shared/utils/globalErrorHandlers";
 import { hydrateScreenCache } from "@/shared/cache/screenCache";
 import { applyStoredTheme } from "@/shared/utils/storedTheme";

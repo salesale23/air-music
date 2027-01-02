@@ -14,6 +14,7 @@ import {
 } from "@/shared/ui";
 import IssueDialog from "@/shared/ui/Dialog";
 import { cn as classNames } from "@/shared/lib";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import { useConnectionStatusStore as useConnectionStatus } from "../store/connectionStatusStore";
 import { retryConnection as recheckConnection } from "../engine/connectionController";
 import {
@@ -25,8 +26,6 @@ import {
 const SCREEN_FONT = { fontFamily: "var(--font-inter)" } as const;
 const DISCORD_INVITE = "https://discord.gg/Wj4vgmwNWB";
 const TELEGRAM_LINK = "http://localhost:3000/telegram";
-const EXTERNAL_TARGET = "_blank";
-const EXTERNAL_FEATURES = "noopener,noreferrer";
 const DIALOG_ROLE = "alertdialog";
 const NEWS_BUTTON_TYPE = "button";
 const PRIMARY_VARIANT = "primary";
@@ -35,7 +34,7 @@ const FALLBACK_LOCALE = "en";
 const OFFLINE_KIND: IssueKind = "offline";
 
 const goExternal = (link: string): void => {
-  window.open(link, EXTERNAL_TARGET, EXTERNAL_FEATURES);
+  openExternalUrl(link);
 };
 
 /** row shared with the sign-out and other alert dialogs: buttons sit on a single line */

@@ -1227,6 +1227,11 @@
       "title": "Lighter visuals",
       "description": "Switch off motion, blur, transparency and other effects so Air feels quicker."
     },
+    "animations": {
+      "title": "Animations",
+      "description": "Play motion and transitions inside Air.",
+      "paused_by_low_quality": "Lighter visuals switches this off while it's on."
+    },
     "liquid_glass": {
       "title": "Frosted glass",
       "description": "A blurred, see-through finish on panels and bars. Text stays easy to read.",

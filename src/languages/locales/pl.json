@@ -1220,6 +1220,11 @@
       "title": "Tryb niskiej jakości",
       "description": "Wyłącz animacje, rozmycie, przezroczystość i efekty wizualne, aby Air działało szybciej."
     },
+    "animations": {
+      "title": "Animacje",
+      "description": "Odtwarza ruch i przejścia w Air.",
+      "paused_by_low_quality": "Tryb niskiej jakości wyłącza je, dopóki jest włączony."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Matowy, półprzezroczysty wygląd paneli i pasków. Tekst pozostaje czytelny.",

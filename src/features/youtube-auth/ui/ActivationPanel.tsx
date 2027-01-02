@@ -1,5 +1,6 @@
 import type { TvDeviceCode as DeviceCode } from "@/shared/youtube";
 import { useTranslation as translate } from "@/languages";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import CodeBlock from "./ActivationCode";
 import QrPanel from "./QrTile";
 
@@ -21,7 +22,7 @@ type ActivationPanelModel = {
 export type ActivationPanelProps = ActivationPanelModel;
 
 const openActivationPage = (): void => {
-  window.open(ACTIVATE_PAGE, "_blank", "noopener,noreferrer");
+  openExternalUrl(ACTIVATE_PAGE);
 };
 
 /** the right-hand column of the notice: QR code, the short link, and the typed code */

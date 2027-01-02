@@ -10,6 +10,7 @@ import {
   type ProfileIdentityFields as IdentityFields,
 } from "@/shared/api";
 import { showToast as notify, UserAvatar as Avatar } from "@/shared/ui";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import * as profileLauncher from "@/shared/utils/openProfile";
 import {
   FriendsModal as FriendsDialog,
@@ -132,7 +133,7 @@ function OwnProfileTrigger({ account }: { account: AccountUser }) {
     const pending = backendApi.connectAccount("discord");
     pending
       .then(({ authorizeUrl: authUrl }) => {
-        window.open(authUrl, "_blank", "noopener,noreferrer");
+        openExternalUrl(authUrl);
         // the linked account appears only after the user returns from the browser
         followUp();
       })

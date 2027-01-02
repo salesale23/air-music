@@ -1,5 +1,5 @@
 import { flushSync } from "react-dom";
-import { isLowQualityMode } from "./lowQuality";
+import { areAnimationsEnabled } from "./animations";
 
 const REVEAL_DURATION_MS = 520;
 const REVEAL_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -7,10 +7,6 @@ const REVEAL_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 export interface RevealOrigin {
   x: number;
   y: number;
-}
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
 function farthestCornerDistance(origin: RevealOrigin): number {
@@ -23,8 +19,7 @@ function farthestCornerDistance(origin: RevealOrigin): number {
 export function revealThemeChange(apply: () => void, origin: RevealOrigin): void {
   if (
     typeof document.startViewTransition !== "function" ||
-    prefersReducedMotion() ||
-    isLowQualityMode()
+    !areAnimationsEnabled()
   ) {
     return apply();
   }

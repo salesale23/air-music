@@ -1215,6 +1215,11 @@
       "title": "Mode kualitas rendah",
       "description": "Matikan animasi, blur, transparansi, dan efek visual agar Air berjalan lebih cepat."
     },
+    "animations": {
+      "title": "Animasi",
+      "description": "Putar gerakan dan transisi di Air.",
+      "paused_by_low_quality": "Mode kualitas rendah mematikannya selama mode itu aktif."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Tampilan buram tembus pandang untuk panel dan bilah. Teks tetap mudah dibaca.",

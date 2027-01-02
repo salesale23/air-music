@@ -7,6 +7,7 @@ import {
 } from "@/shared/ui";
 import { LinkLine as LinkIcon } from "@mingcute/react";
 import { useTranslation as translate } from "@/languages";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import { useUpdaterStore as useUpdater } from "../store/updaterStore";
 
 const LINK_CLASS =
@@ -51,7 +52,7 @@ const UpdateModal = () => {
                 rel={LINK_REL}
                 onClick={(ev) => {
                   ev.preventDefault();
-                  window.open(releaseUrl, "_blank", "noopener,noreferrer");
+                  openExternalUrl(releaseUrl);
                 }}
                 className={LINK_CLASS}
               >

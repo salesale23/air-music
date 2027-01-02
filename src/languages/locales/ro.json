@@ -1215,6 +1215,11 @@
       "title": "Mod calitate redusă",
       "description": "Oprește animațiile, estomparea, transparența și efectele vizuale pentru ca Air să ruleze mai rapid."
     },
+    "animations": {
+      "title": "Animații",
+      "description": "Redă mișcarea și tranzițiile în Air.",
+      "paused_by_low_quality": "Modul calitate redusă le dezactivează cât timp este pornit."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Un aspect mat și translucid pentru panouri și bare. Textul rămâne lizibil.",

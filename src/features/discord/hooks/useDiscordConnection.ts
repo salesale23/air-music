@@ -5,6 +5,7 @@ import {
   useState as useS,
 } from "react";
 import { api as client, ApiError as ApiFailure } from "@/shared/api";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import type { DiscordConnection as LinkInfo } from "@/shared/contracts";
 import { useDiscordLinkStore as useLinkStore } from "../store/discordLinkStore";
 import { useSignedInUserId as useSignedInId } from "./useSignedInUserId";
@@ -85,7 +86,7 @@ export function useDiscordConnection(): DiscordConnectionState {
     try {
       const { authorizeUrl } = await client.connectAccount("discord");
       waitStarted.current = Date.now();
-      window.open(authorizeUrl, "_blank", "noopener,noreferrer");
+      openExternalUrl(authorizeUrl);
       setWaiting(true);
     } catch (err) {
       const unconfigured =

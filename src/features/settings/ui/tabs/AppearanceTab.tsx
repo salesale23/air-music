@@ -20,6 +20,7 @@ import {
   useLiquidGlass as useGlassOn,
   useLiquidGlassStore as useGlassState,
 } from "@/shared/lib/liquidGlass";
+import { useAnimationsStore as useAnimationsState } from "@/shared/lib/animations";
 import {
   SettingGroup as Group,
   SettingRow as Row,
@@ -311,6 +312,8 @@ export function AppearanceTab({
   const setLowQuality = useLowQualityState((state) => state.setLowQuality);
   const glassOn = useGlassOn();
   const setGlassOn = useGlassState((state) => state.setLiquidGlass);
+  const animationsOn = useAnimationsState((state) => state.animations);
+  const setAnimations = useAnimationsState((state) => state.setAnimations);
 
   const onThemePick = (next: ThemeChoice) =>
     revealTheme(() => applyTheme(next), pointer.current);
@@ -348,6 +351,11 @@ export function AppearanceTab({
     lowQualityOn && glassOn
       ? `${tr("settings.liquid_glass.description")} ${tr("settings.liquid_glass.paused_by_low_quality")}`
       : tr("settings.liquid_glass.description");
+
+  const animationsDescription =
+    lowQualityOn && animationsOn
+      ? `${tr("settings.animations.description")} ${tr("settings.animations.paused_by_low_quality")}`
+      : tr("settings.animations.description");
 
   return (
     <div className={ROOT_STACK}>
@@ -415,6 +423,17 @@ export function AppearanceTab({
           checked={lowQualityOn}
           onChange={setLowQuality}
           ariaLabel={tr("settings.low_quality_mode.title")}
+          searchQuery={query}
+        />
+
+        <ToggleRow
+          titleKey="settings.animations.title"
+          descKey="settings.animations.description"
+          description={animationsDescription}
+          checked={animationsOn && !lowQualityOn}
+          onChange={setAnimations}
+          disabled={lowQualityOn}
+          ariaLabel={tr("settings.animations.title")}
           searchQuery={query}
         />
 

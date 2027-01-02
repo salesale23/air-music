@@ -7,8 +7,8 @@ import {
   useCallback as useCb,
   useMemo as useMem,
 } from "react";
-import { useReducedMotion as usePrefersReducedMotion } from "framer-motion";
 import { Back2Line as IconBack } from "@mingcute/react";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 import { useLowQualityMode as useLowQuality } from "@/shared/lib/lowQuality";
 import {
   usePlayerState as useQueueState,
@@ -211,7 +211,7 @@ const QueueList = memoize(function QueueList({
   addedByByItemId,
 }: QueueRowsProps) {
   const { t: tr } = useTr();
-  const reduceMotion = usePrefersReducedMotion() || useLowQuality();
+  const reduceMotion = !useAnimationsEnabled();
   const maxRows = Math.max(
     queueLimit,
     currentIndex >= 0 ? currentIndex + BEHIND_COUNT : 0,

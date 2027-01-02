@@ -1,5 +1,6 @@
 import { MorphIcon } from "morphicons/react";
 import type { IconNode } from "morphicons/react";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 
 // lucide `user` and `users` (ISC), circles written as arcs so both are paths
 const HOST_ICON: IconNode = [
@@ -23,12 +24,13 @@ export function RoomControlMorphIcon({
   shared,
   size,
 }: RoomControlMorphIconProps) {
+  const reducedMotion = useAnimationsEnabled() ? "never" : "always";
   return (
     <MorphIcon
       icon={shared ? SHARED_ICON : HOST_ICON}
       size={size}
       spring="snappy"
-      reducedMotion="user"
+      reducedMotion={reducedMotion}
       fill="none"
       stroke="currentColor"
       strokeWidth={2}

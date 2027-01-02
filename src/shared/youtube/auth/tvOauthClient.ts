@@ -23,10 +23,34 @@ function translate(
   return createTranslatorSync(getStoredLocale())(key, params);
 }
 
+type TvHttpBridge = NonNullable<Window["airElectron"]>["youtubeTvHttp"];
+
+function tvHttpBridge(): TvHttpBridge | null {
+  return typeof window === "undefined"
+    ? null
+    : (window.airElectron?.youtubeTvHttp ?? null);
+}
+
 async function fetchTvText(url: string, signal?: AbortSignal): Promise<string> {
   const headers: Record<string, string> = TV_PROFILE.userAgent
     ? { [USER_AGENT_HEADER_OVERRIDE]: TV_PROFILE.userAgent }
     : {};
+  const bridge = tvHttpBridge();
+  if (bridge) {
+    // The WebView cannot turn the marker header into the real User-Agent, so the
+    // desktop bridge fetches the page and YouTube serves the TV contents.
+    const response = await untilAborted(
+      bridge(url, Object.entries(headers)),
+      signal,
+    );
+    const ok = response.status >= 200 && response.status < 300;
+    if (!ok) {
+      throw new Error(
+        translate("playback.tv_http", { url, status: response.status }),
+      );
+    }
+    return response.body;
+  }
   const response = await fetch(url, { headers, signal });
   if (!response.ok) {
     throw new Error(

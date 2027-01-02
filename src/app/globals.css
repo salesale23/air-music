@@ -418,11 +418,12 @@
   animation: rd-glow-breathe 5.5s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rd-greeting-word,
-  .rd-greeting-glow {
-    animation: none;
-  }
+/* Animations switched off in Settings: src/shared/lib/animations.ts sets
+   data-animations="false" on <html>. Low quality mode still wins with its
+   !important rules below. */
+:root[data-animations="false"] .rd-greeting-word,
+:root[data-animations="false"] .rd-greeting-glow {
+  animation: none;
 }
 
 /* gradient cover tiles for the Library shelves (liked, cached, local) */
@@ -630,11 +631,9 @@ img {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-transition,
-  .page-transition-kept {
-    animation-duration: 1ms;
-  }
+:root[data-animations="false"] .page-transition,
+:root[data-animations="false"] .page-transition-kept {
+  animation-duration: 1ms;
 }
 
 .app-shell-enter > * {
@@ -922,29 +921,27 @@ button.apple-glass-action:hover,
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-transition,
-  .app-shell-enter > * {
-    animation: none;
-  }
-  .search-popup-enter {
-    animation: none;
-  }
-  .lyric-dot-anim {
-    animation: none;
-    opacity: 0.5;
-  }
-  .skeleton-shimmer {
-    animation: none;
-    opacity: 0.6;
-  }
-  .lyric-line {
-    transition: none;
-  }
-  .skeleton-shimmer::after {
-    animation: none;
-    display: none;
-  }
+:root[data-animations="false"] .page-transition,
+:root[data-animations="false"] .app-shell-enter > * {
+  animation: none;
+}
+:root[data-animations="false"] .search-popup-enter {
+  animation: none;
+}
+:root[data-animations="false"] .lyric-dot-anim {
+  animation: none;
+  opacity: 0.5;
+}
+:root[data-animations="false"] .skeleton-shimmer {
+  animation: none;
+  opacity: 0.6;
+}
+:root[data-animations="false"] .lyric-line {
+  transition: none;
+}
+:root[data-animations="false"] .skeleton-shimmer::after {
+  animation: none;
+  display: none;
 }
 
 ::view-transition-old(root),

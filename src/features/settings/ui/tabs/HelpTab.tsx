@@ -1,4 +1,5 @@
 import { useTranslation } from "@/languages";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import {
   HELP_DOCS,
   helpDocById,
@@ -24,7 +25,7 @@ function followHelpLink(href: string): void {
     window.location.hash = "#/help/" + target;
     return;
   }
-  window.open(href, "_blank", "noopener,noreferrer");
+  openExternalUrl(href);
 }
 
 export function HelpTab({

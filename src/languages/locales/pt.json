@@ -1216,6 +1216,11 @@
       "title": "Modo de baixa qualidade",
       "description": "Desative animações, desfoque, transparência e efeitos visuais para o Air ficar mais rápido."
     },
+    "animations": {
+      "title": "Animações",
+      "description": "Reproduz movimento e transições no Air.",
+      "paused_by_low_quality": "O modo de baixa qualidade as desativa enquanto estiver ligado."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Um visual fosco e translúcido para painéis e barras. O texto continua legível.",

@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 
 export type MarkdownLinkHandler = (href: string) => void;
 
@@ -116,7 +117,7 @@ function parseInline(text: string): InlinePart[] {
 
 function openLink(href: string, onLink?: MarkdownLinkHandler): void {
   if (onLink) onLink(href);
-  else window.open(href, "_blank", "noopener,noreferrer");
+  else openExternalUrl(href);
 }
 
 function renderInline(

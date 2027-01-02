@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lyric } from "@braccato/parsers";
-import { useReducedMotion } from "framer-motion";
 import { isWindowDraggingActive } from "@/shared/hooks";
-import { useLowQualityMode } from "@/shared/lib/lowQuality";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 import { useLyricsCanvas } from "../hooks/useLyricsCanvas";
 import { useRomanizationStore } from "@/features/lyrics/store/romanizationStore";
 import { playerEngine } from "../engine/playerEngine";
@@ -33,8 +32,8 @@ export function CanvasLyricsView({ lyrics }: CanvasLyricsViewProps) {
   );
   const freeTimerRef = useRef<number | null>(null);
   const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
-  // reduced motion or low quality: lyric lines jump into place and switch look at once
-  const calmMotion = Boolean(useReducedMotion()) || useLowQualityMode();
+  // animations off or low quality: lyric lines jump into place and switch look at once
+  const calmMotion = !useAnimationsEnabled();
   const { rendererRef, releasePin } = useLyricsCanvas(
     refs,
     lyrics,

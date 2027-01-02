@@ -6,6 +6,7 @@ import {
   type ConnectionProvider,
 } from "@/shared/api";
 import { useAuthStore } from "@/features/auth";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import {
   useAccountCacheStore,
   useCachedAccount,
@@ -89,7 +90,7 @@ export function useAccountConnections() {
     try {
       const { authorizeUrl } = await api.connectAccount(provider);
       waitStarted.current = Date.now();
-      window.open(authorizeUrl, "_blank", "noopener,noreferrer");
+      openExternalUrl(authorizeUrl);
       setWaitingFor(provider);
     } catch (err) {
       setError({ provider, kind: connectFailure(err) });

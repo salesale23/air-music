@@ -1125,6 +1125,11 @@
       "title": "Mode basse qualité",
       "description": "Désactive les animations, le flou, la transparence et les effets visuels pour accélérer Air."
     },
+    "animations": {
+      "title": "Animations",
+      "description": "Joue les mouvements et les transitions dans Air.",
+      "paused_by_low_quality": "Le mode basse qualité les désactive tant qu'il est activé."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Un rendu givré et translucide pour les panneaux et les barres. Le texte reste lisible.",

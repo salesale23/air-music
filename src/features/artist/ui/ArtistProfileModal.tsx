@@ -6,6 +6,7 @@ import {
 import { useTranslation } from "@/languages";
 import { CloseLine } from "@mingcute/react";
 import Dialog from "@/shared/ui/Dialog";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 import {
   DIALOG_BODY_14_CLASS,
   DialogHeader,
@@ -41,8 +42,13 @@ const HEADING_PREFIXES: [string, number][] = [
   ["# ", 2],
 ];
 
-function keepLinkClick(event: ReactMouseEvent<HTMLAnchorElement>): void {
+function openBioLink(
+  event: ReactMouseEvent<HTMLAnchorElement>,
+  href: string,
+): void {
+  event.preventDefault();
   event.stopPropagation();
+  openExternalUrl(href);
 }
 
 function bioLink(key: string, href: string, label: string): ReactNode {
@@ -50,10 +56,8 @@ function bioLink(key: string, href: string, label: string): ReactNode {
     <a
       key={key}
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
       className={LINK_CLASS}
-      onClick={keepLinkClick}
+      onClick={(event) => openBioLink(event, href)}
     >
       {label}
     </a>

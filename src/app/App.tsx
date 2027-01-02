@@ -24,6 +24,7 @@ import EnvironmentWarning from "./EnvironmentWarning";
 import { ConnectionIssueModal } from "@/features/connectivity";
 import { HumanCheckNotice } from "@/features/human-check";
 import { useThemeCustomizationSync } from "@/features/settings";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 import "./globals.css";
 
 function useAllSyncHooks() {
@@ -42,13 +43,15 @@ function FeaturesSync() {
 
 export default function App() {
   useWindowDrag();
+  const animationsOn = useAnimationsEnabled();
 
   return (
     <HashRouter>
-      {/* "user": framer-motion snaps transform/layout moves when the OS asks
-          for reduced motion, while fades still play. Low quality mode cuts
-          animations globally through MotionGlobalConfig in lowQuality.ts. */}
-      <MotionConfig reducedMotion="user">
+      {/* "never": Air plays its own motion even when Windows animations are
+          off. Switching the Animations setting off (or low quality mode) uses
+          "always" and cuts animations globally through MotionGlobalConfig in
+          animations.ts. */}
+      <MotionConfig reducedMotion={animationsOn ? "never" : "always"}>
       <LinuxResizeHandles />
       <CoverSwRegistrar />
       <ThemeProvider

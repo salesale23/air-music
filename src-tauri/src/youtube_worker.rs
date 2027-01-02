@@ -550,13 +550,17 @@ impl YouTubeWorker {
             .map_err(|error| format!("interpreter download failed: {}", error))
     }
 
-    /// Fetches a YouTube TV page or TV API response for the worker with the Cobalt user
-    /// agent. The old Electron main process turned the page's "x-air-user-agent" request
-    /// header into the real User-Agent header (a web page cannot set that header itself),
-    /// and YouTube only serves the TV page contents that tv-session.ts scrapes to that client.
-    async fn fetch_tv(&self, state: &AppState, sender: &str, args: &[Value]) -> Result<Value, String> {
+    /// Fetches a YouTube TV page or TV API response with the Cobalt user agent. The old
+    /// Electron main process turned the page's "x-air-user-agent" request header into the
+    /// real User-Agent header (a web page cannot set that header itself), and YouTube only
+    /// serves the TV page contents that tv-session.ts and the sign-in page scrape to that
+    /// client. The worker may reach the TV page and its API responses; the renderer may
+    /// only fetch the TV page itself and its kabuki base script (GET only), which is what
+    /// the YouTube sign-in flow needs to find the OAuth client credentials.
+    async fn fetch_tv(&self, state: &AppState, sender: &str, args: &[Value], page_only: bool) -> Result<Value, String> {
         const NOT_ALLOWED: &str = "TV request not allowed";
-        if sender != WORKER_LABEL {
+        let allowed = if page_only { sender != WORKER_LABEL } else { sender == WORKER_LABEL };
+        if !allowed {
             return Err("not allowed".to_string());
         }
         let Some(request) = arg_value(args, 0).and_then(Value::as_object) else {
@@ -568,15 +572,17 @@ impl YouTubeWorker {
         let target = url::Url::parse(url).map_err(|_| NOT_ALLOWED.to_string())?;
         let host = target.host_str().unwrap_or("").to_ascii_lowercase();
         let path = target.path();
-        if target.scheme() != "https"
-            || host != "www.youtube.com"
-            || !(path == "/tv" || path == "/tv_config" || path.starts_with("/api/jnn/"))
-        {
+        let path_allowed = if page_only {
+            path == "/tv" || path.starts_with("/s/_/kabuki/_/js/")
+        } else {
+            path == "/tv" || path == "/tv_config" || path.starts_with("/api/jnn/")
+        };
+        if target.scheme() != "https" || host != "www.youtube.com" || !path_allowed {
             return Err(NOT_ALLOWED.to_string());
         }
         let method = match request.get("method").and_then(Value::as_str).unwrap_or("GET") {
             "GET" => reqwest::Method::GET,
-            "POST" => reqwest::Method::POST,
+            "POST" if !page_only => reqwest::Method::POST,
             _ => return Err(NOT_ALLOWED.to_string()),
         };
         let mut builder = state
@@ -592,6 +598,10 @@ impl YouTubeWorker {
                 };
                 if name.eq_ignore_ascii_case("x-air-user-agent") {
                     user_agent = Some(value.to_string());
+                } else if page_only {
+                    if name.eq_ignore_ascii_case("accept-language") {
+                        builder = builder.header(name, value);
+                    }
                 } else if !name.eq_ignore_ascii_case("host") && !name.eq_ignore_ascii_case("content-length") {
                     builder = builder.header(name, value);
                 }
@@ -600,11 +610,13 @@ impl YouTubeWorker {
         if let Some(agent) = user_agent {
             builder = builder.header(reqwest::header::USER_AGENT, agent);
         }
-        if let Some(body) = request.get("body").and_then(Value::as_str) {
-            if body.len() > 1_000_000 {
-                return Err(NOT_ALLOWED.to_string());
+        if !page_only {
+            if let Some(body) = request.get("body").and_then(Value::as_str) {
+                if body.len() > 1_000_000 {
+                    return Err(NOT_ALLOWED.to_string());
+                }
+                builder = builder.body(body.to_string());
             }
-            builder = builder.body(body.to_string());
         }
         let response = builder
             .send()
@@ -627,7 +639,7 @@ impl YouTubeWorker {
             "potoken:ready" => return Ok(self.on_ready(sender, args)),
             "potoken:result" => return Ok(self.on_result(sender, args)),
             "potoken:interpreter" => return self.fetch_interpreter(state, sender, args).await.map(Value::String),
-            "potoken:http" => return self.fetch_tv(state, sender, args).await,
+            "potoken:http" => return self.fetch_tv(state, sender, args, false).await,
             "potoken:log" => {
                 if sender == WORKER_LABEL {
                     eprintln!("[youtube-worker] {}", arg_value(args, 0).and_then(Value::as_str).unwrap_or(""));
@@ -650,6 +662,7 @@ impl YouTubeWorker {
                 Ok(Value::String(self.mint(identifier).await?))
             }
             "youtube:tv-session" => self.tv_session().await,
+            "youtube:tv-http" => self.fetch_tv(state, sender, args, true).await,
             "youtube:solve-n" => {
                 let payload = arg_value(args, 0);
                 let Some(object) = payload.and_then(Value::as_object) else {

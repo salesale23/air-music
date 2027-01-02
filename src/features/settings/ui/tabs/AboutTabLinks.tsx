@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { DiscordFill, GithubFill } from "@mingcute/react";
 import { useTranslation } from "@/languages";
+import { openExternalUrl } from "@/shared/lib/openExternal";
 
 interface AboutLink {
   id: "discord" | "github";
@@ -26,7 +27,7 @@ const ABOUT_LINKS: ReadonlyArray<AboutLink> = [
 ];
 
 function openExternal(url: string): void {
-  window.open(url, "_blank", "noopener,noreferrer");
+  openExternalUrl(url);
 }
 
 function linkIcon(id: AboutLink["id"]): ReactNode {

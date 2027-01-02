@@ -13,6 +13,7 @@
 // like the Outline/Bold shuffle ribbon weights).
 import { MorphIcon } from "morphicons/react";
 import type { IconNode } from "morphicons/react";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 
 type IconEntry = IconNode[number];
 
@@ -84,8 +85,9 @@ export const ICON_VOLUME_HIGH: IconNode = [
 ];
 
 /** Player spring/motion policy for morphing icons in one place: snappy spring
- *  (the library default, what morphicons.com previews at 1x) and honoring the
- *  OS reduced-motion preference (degrades to an instant swap). Without a
+ *  (the library default, what morphicons.com previews at 1x) with reduced
+ *  motion driven by Air's Animations setting (off degrades to an instant
+ *  swap; the Windows setting is ignored). Without a
  *  label, MorphIcon renders aria-hidden so the wrapping button's aria-label
  *  stays the single accessible name.
  *
@@ -111,12 +113,13 @@ export function PlayerMorphIcon({
   size: number;
 }) {
   const fillRule = NONZERO_FILL_RULE.has(icon) ? "nonzero" : "evenodd";
+  const reducedMotion = useAnimationsEnabled() ? "never" : "always";
   return (
     <MorphIcon
       icon={icon}
       size={size}
       spring="snappy"
-      reducedMotion="user"
+      reducedMotion={reducedMotion}
       fill="currentColor"
       fillRule={fillRule}
       stroke="none"

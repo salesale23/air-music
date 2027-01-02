@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef } from "react";
-import { useLowQualityMode } from "@/shared/lib/lowQuality";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 import {
   isWindowVisible,
   onWindowVisibilityChange,
@@ -90,7 +90,8 @@ function readAccentColor(): string {
  * or the pointer is over the glyph.
  */
 function WaveGlyph({ playing = false, className = "" }: WaveGlyphProps) {
-  const lowQuality = useLowQualityMode();
+  // animations off or low quality keeps the glyph as a still frame
+  const stillMode = !useAnimationsEnabled();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const playingRef = useRef(playing);
   const hoveredRef = useRef(false);
@@ -104,12 +105,6 @@ function WaveGlyph({ playing = false, className = "" }: WaveGlyphProps) {
     if (!ctx) return;
 
     let accentColor = readAccentColor();
-
-    // low quality keeps the glyph as a still frame, same as reduced motion
-    const stillMode =
-      lowQuality ||
-      (typeof window !== "undefined" &&
-        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0;
@@ -273,7 +268,7 @@ function WaveGlyph({ playing = false, className = "" }: WaveGlyphProps) {
       stopWatchingVisibility();
       stop();
     };
-  }, [lowQuality]);
+  }, [stillMode]);
 
   return (
     <canvas

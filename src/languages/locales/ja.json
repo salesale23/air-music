@@ -1227,6 +1227,11 @@
       "title": "低品質モード",
       "description": "アニメーション、ぼかし、透過、視覚効果をオフにして、Air の動作を軽くします。"
     },
+    "animations": {
+      "title": "アニメーション",
+      "description": "Air 内の動きやトランジションを再生します。",
+      "paused_by_low_quality": "低品質モードがオンの間は無効になります。"
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "パネルとバーをすりガラスのように半透明にする外観です。文字は読みやすいままです。",

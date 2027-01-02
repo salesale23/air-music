@@ -1,4 +1,4 @@
-import { isLowQualityMode } from "@/shared/lib/lowQuality";
+import { areAnimationsEnabled } from "@/shared/lib/animations";
 
 /** pointer travel in px before a press on a card becomes a drag */
 export const DRAG_THRESHOLD = 5;
@@ -49,10 +49,7 @@ export function inside(box: Box, x: number, y: number): boolean {
 }
 
 function motionIsReduced(): boolean {
-  return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    isLowQualityMode()
-  );
+  return !areAnimationsEnabled();
 }
 
 /** 0 when motion is turned down (the setting or low quality mode), the asked duration otherwise */

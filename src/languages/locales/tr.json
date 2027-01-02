@@ -1216,6 +1216,11 @@
       "title": "Düşük kalite modu",
       "description": "Air'in daha hızlı çalışması için animasyonları, bulanıklığı, saydamlığı ve görsel efektleri kapatır."
     },
+    "animations": {
+      "title": "Animasyonlar",
+      "description": "Air içindeki hareketleri ve geçişleri oynatır.",
+      "paused_by_low_quality": "Düşük kalite modu açıkken animasyonlar devre dışı kalır."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Paneller ve çubuklar için buzlu, yarı saydam bir görünüm. Metin okunabilir kalır.",

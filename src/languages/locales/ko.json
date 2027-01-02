@@ -1227,6 +1227,11 @@
       "title": "저품질 모드",
       "description": "애니메이션, 흐림, 투명도 및 시각 효과를 꺼서 Air가 더 빠르게 실행되도록 합니다."
     },
+    "animations": {
+      "title": "애니메이션",
+      "description": "Air에서 움직임과 전환 효과를 재생합니다.",
+      "paused_by_low_quality": "저품질 모드가 켜져 있는 동안에는 꺼집니다."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "패널과 바를 반투명 유리처럼 보여 주는 스타일입니다. 텍스트는 읽기 쉽게 유지됩니다.",

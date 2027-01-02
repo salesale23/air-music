@@ -6,6 +6,7 @@ import {
   type TvDeviceCode,
 } from "./tvDeviceFlow";
 import { YoutubeAuthError } from "./tvTokens";
+import { TV_PROFILE } from "../innertube/playbackProfiles";
 
 const client = {
   clientId: "id.apps.googleusercontent.com",
@@ -55,6 +56,47 @@ describe("tv oauth client scraping", () => {
       clientSecret: "s1",
     });
     expect(parseTvOauthClient("nothing here")).toBeNull();
+  });
+});
+
+describe("tv oauth client through the desktop bridge", () => {
+  it("fetches the tv page and base script with the Cobalt user agent", async () => {
+    vi.resetModules();
+    const tvHttp = vi.fn(async (url: string) =>
+      url === "https://www.youtube.com/tv"
+        ? {
+            status: 200,
+            body: "s.src='/s/_/kabuki/_/js/k=kabuki.base.en_US.x/m=base';",
+          }
+        : {
+            status: 200,
+            body: 'a={clientId:"bridge.apps.googleusercontent.com",bi:"s"};',
+          },
+    );
+    vi.stubGlobal("window", { airElectron: { youtubeTvHttp: tvHttp } });
+    const mod = await import("./tvOauthClient");
+    await expect(mod.getTvOauthClient()).resolves.toEqual({
+      clientId: "bridge.apps.googleusercontent.com",
+      clientSecret: "s",
+    });
+    expect(tvHttp).toHaveBeenCalledTimes(2);
+    const [pageUrl, pageHeaders] = tvHttp.mock.calls[0] as unknown as [
+      string,
+      [string, string][],
+    ];
+    expect(pageUrl).toBe("https://www.youtube.com/tv");
+    expect(pageHeaders).toEqual([["x-air-user-agent", TV_PROFILE.userAgent]]);
+    expect(tvHttp.mock.calls[1][0]).toBe(
+      "https://www.youtube.com/s/_/kabuki/_/js/k=kabuki.base.en_US.x/m=base",
+    );
+  });
+
+  it("reports a failed bridge status as a tv_http error", async () => {
+    vi.resetModules();
+    const tvHttp = vi.fn(async () => ({ status: 503, body: "" }));
+    vi.stubGlobal("window", { airElectron: { youtubeTvHttp: tvHttp } });
+    const mod = await import("./tvOauthClient");
+    await expect(mod.getTvOauthClient()).rejects.toThrow("503");
   });
 });
 

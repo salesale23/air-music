@@ -3,11 +3,10 @@ import {
   AnimatePresence,
   motion,
   useIsPresent,
-  useReducedMotion,
 } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useCoverReady, CoverImage } from "@/features/covers";
-import { useLowQualityMode } from "@/shared/lib/lowQuality";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 import { cn } from "@/shared/lib";
 import { usePlayerStore } from "../store/playerStore";
 
@@ -116,9 +115,7 @@ export function FullscreenCoverArt({ sizes }: FullscreenCoverArtProps) {
   const coverUrl = track?.coverUrl || EMPTY_COVER;
   const isCoverLoaded = useCoverReady(coverUrl);
   const frameKey = track?.id || coverUrl || FALLBACK_KEY;
-  const lowQuality = useLowQualityMode();
-  const reducedMotion = Boolean(useReducedMotion());
-  const calmMotion = lowQuality || reducedMotion;
+  const calmMotion = !useAnimationsEnabled();
   const isPresent = useIsPresent();
   const shellRef = useRef<HTMLDivElement | null>(null);
   const enterAnimationRef = useRef<Animation | null>(null);

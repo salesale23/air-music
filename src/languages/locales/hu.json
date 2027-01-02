@@ -1227,6 +1227,11 @@
       "title": "Alacsony minőség mód",
       "description": "Kikapcsolja az animációkat, elmosást, átlátszóságot és vizuális effekteket, hogy az Air gyorsabban fusson."
     },
+    "animations": {
+      "title": "Animációk",
+      "description": "Mozgás és átmenetek lejátszása az Airben.",
+      "paused_by_low_quality": "Az Alacsony minőség mód bekapcsolva tartása alatt kikapcsolja ezeket."
+    },
     "liquid_glass": {
       "title": "Liquid glass",
       "description": "Fagyos, áttetsző megjelenés a paneleknek és sávoknak. A szöveg olvasható marad.",

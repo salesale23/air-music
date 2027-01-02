@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { useLowQualityMode } from "@/shared/lib/lowQuality";
+import { motion } from "framer-motion";
+import { useAnimationsEnabled } from "@/shared/lib/animations";
 
 const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const HIDDEN = { opacity: 0, y: 22 };
@@ -19,8 +19,8 @@ export interface RevealProps {
 /**
  * Scroll-in reveal used by the Home sections: content rises and fades in the
  * first time it scrolls into view and then stays put (it never hides again).
- * With reduced motion or low quality mode the wrapper renders a plain div, so
- * nothing waits on an animation to become visible.
+ * With animations turned off or low quality mode the wrapper renders a plain
+ * div, so nothing waits on an animation to become visible.
  */
 export default function Reveal({
   children,
@@ -28,10 +28,9 @@ export default function Reveal({
   delay = 0,
   amount = 0.08,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
-  const lowQuality = useLowQualityMode();
+  const reduceMotion = !useAnimationsEnabled();
 
-  if (reduceMotion || lowQuality) {
+  if (reduceMotion) {
     return <div className={className}>{children}</div>;
   }
 
