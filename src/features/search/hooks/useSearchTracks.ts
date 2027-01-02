@@ -1,6 +1,11 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { api, toClientTrack, type ApiTrack } from "@/shared/api";
 import type { Track } from "@/shared/types";
+import {
+  scheduleAiChecks,
+  usePersonalizationStore,
+  useVisibleTracks,
+} from "@/features/personalization";
 import { useCatalogSearch, type CatalogSearchOptions } from "./useCatalogSearch";
 
 export type UseSearchTracksOptions = CatalogSearchOptions;
@@ -25,5 +30,11 @@ export function useSearchTracks(query: string, options: CatalogSearchOptions = {
     return clientTracks(res.items as ApiTrack[]);
   }, []);
   const result = useCatalogSearch<Track>(query, { enabled, debounceMs, emptyPartial: {}, run, resetExtra: () => undefined });
-  return { tracks: result.items, loading: result.loading, hasLoaded: result.hasLoaded, error: result.error, partialWarning: result.partialWarning, runNow: result.runNow };
+  // AI detection hides flagged songs from search results; Not Interested does not apply to search.
+  const tracks = useVisibleTracks(result.items);
+  const aiDetection = usePersonalizationStore((state) => state.aiDetection);
+  useEffect(() => {
+    if (result.items.length > 0) scheduleAiChecks(result.items);
+  }, [result.items, aiDetection]);
+  return { tracks, loading: result.loading, hasLoaded: result.hasLoaded, error: result.error, partialWarning: result.partialWarning, runNow: result.runNow };
 }

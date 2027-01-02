@@ -230,7 +230,15 @@
     "tracks_other": "{count} Titel",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Fehlerhaft"
+    "buggy": "Fehlerhaft",
+    "not_interested": "Kein Interesse",
+    "not_interested_done": "Notiert",
+    "not_interested_hint": "Wir zeigen weniger Musik wie diese.",
+    "mark_as_ai": "Als KI markieren",
+    "mark_as_ai_done": "Als KI markiert",
+    "mark_as_ai_hint": "Als KI ausgeblendet. Songs desselben Uploaders werden ebenfalls ausgeblendet.",
+    "mark_remaining_ai": "Restliche als KI markieren",
+    "mark_remaining_ai_done": "Restliche Songs als KI markiert"
   },
   "home": {
     "speedDial": "Schnellzugriff",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "Spiele zuerst einen Song.",
     "holding_pattern_too_short": "Dieser Song ist zu kurz, um einen Abschnitt zu wiederholen.",
     "holding_pattern_start_first": "Lege zuerst einen Startpunkt fest.",
-    "holding_pattern_end_too_early": "Das Ende muss mindestens eine Sekunde nach dem Start liegen."
+    "holding_pattern_end_too_early": "Das Ende muss mindestens eine Sekunde nach dem Start liegen.",
+    "ai_skipped_toast": "Übersprungen: als KI erkannt.",
+    "ai_detected_blocked_toast": "Dieser Song wurde als KI erkannt. Schalte die KI-Erkennung in den Einstellungen aus, um ihn abzuspielen."
   },
   "playlist": {
     "cover": {
@@ -937,7 +947,8 @@
       "overlay": "Overlay",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Datenschutz"
+      "privacy": "Datenschutz",
+      "filtering": "Filter"
     },
     "playback": {
       "description": "Verhalten der Warteschlange, Klickaktionen und Audioausgabe."
@@ -1720,6 +1731,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "KI-Erkennung",
+      "description": "Blendet Songs aus und überspringt sie, die ab 2023 erschienen und eindeutig KI-generiert sind. Nur Metadaten — Audio wird nie analysiert."
+    },
+    "filtering": {
+      "description": "KI-Erkennung und Songs, die nicht empfohlen werden sollen.",
+      "section_detection": "KI-Erkennung",
+      "hidden_ai": {
+        "title": "Ausgeblendete KI-Songs",
+        "empty": "Keine Songs ausgeblendet.",
+        "wrong": "Falsche Erkennung"
+      },
+      "not_interested": {
+        "title": "Kein Interesse",
+        "empty": "Keine Songs als „Kein Interesse“ markiert.",
+        "remove": "Entfernen"
+      },
+      "ai_artists": {
+        "title": "Integrierte KI-Künstlerliste",
+        "description": "Songs dieser bekannten KI-Projekte werden automatisch erkannt."
+      },
+      "reason": {
+        "artist": "Bekannter KI-Künstler",
+        "source-tag": "KI-Quell-Tag",
+        "title": "Titel nennt KI",
+        "channel": "KI-Kanal",
+        "description": "Beschreibung nennt KI",
+        "mixed": "Als KI erkannt",
+        "old-release": "Vor 2023 erschienen",
+        "clean": "Keine KI-Signale",
+        "manual": "Als KI markiert"
+      },
+      "ai_uploaders": {
+        "marked_title": "Von dir blockierte Uploader"
+      }
     }
   },
   "toast": {

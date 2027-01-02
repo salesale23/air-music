@@ -9,6 +9,7 @@ import { useCoverReady, CoverImage } from "@/features/covers";
 import { useAnimationsEnabled } from "@/shared/lib/animations";
 import { cn } from "@/shared/lib";
 import { usePlayerStore } from "../store/playerStore";
+import { useFullscreenHighQualityCover } from "../hooks/useFullscreenHqCover";
 
 // Motion presets and class tokens for the fullscreen artwork crossfade.
 const SHELL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -113,7 +114,10 @@ interface FullscreenCoverArtProps {
 export function FullscreenCoverArt({ sizes }: FullscreenCoverArtProps) {
   const track = usePlayerStore((state) => state.currentTrack);
   const coverUrl = track?.coverUrl || EMPTY_COVER;
-  const isCoverLoaded = useCoverReady(coverUrl);
+  // Fullscreen only: switch to the highest quality cover once it has loaded and checked out.
+  const hqCoverUrl = useFullscreenHighQualityCover();
+  const displayCoverUrl = hqCoverUrl || coverUrl;
+  const isCoverLoaded = useCoverReady(displayCoverUrl);
   const frameKey = track?.id || coverUrl || FALLBACK_KEY;
   const calmMotion = !useAnimationsEnabled();
   const isPresent = useIsPresent();
@@ -206,8 +210,8 @@ export function FullscreenCoverArt({ sizes }: FullscreenCoverArtProps) {
         >
           {coverUrl ? (
             <CoverImage
-              key={coverUrl}
-              src={coverUrl}
+              key={displayCoverUrl}
+              src={displayCoverUrl}
               alt={track?.title || EMPTY_TITLE}
               fill
               sizes={sizes}

@@ -115,6 +115,8 @@ export function toClientTrack(source: ContractTrack | null | undefined): Track {
       ? rawCoverUrl
       : "";
 
+  // Wire tracks do not declare a release date; catalog shapes may still carry one.
+  const rawReleaseDate = (source as { releaseDate?: unknown }).releaseDate;
   return {
     id: source.id ?? "",
     title: source.title ?? "",
@@ -132,6 +134,9 @@ export function toClientTrack(source: ContractTrack | null | undefined): Track {
       ? { unavailableReason: source.unavailableReason }
       : {}),
     album: source.album,
+    ...(typeof rawReleaseDate === "string" && rawReleaseDate
+      ? { releaseDate: rawReleaseDate }
+      : {}),
     ...(source.sources ? { sources: source.sources } : {}),
     ...(source.genre ? { genre: source.genre } : {}),
     ...(source.tags?.length ? { tags: source.tags } : {}),

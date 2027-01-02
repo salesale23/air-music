@@ -233,7 +233,15 @@
     "playlist": "Playlist",
     "tracks_one": "{count} titre",
     "tracks_other": "{count} titres",
-    "buggy": "Buggy"
+    "buggy": "Buggy",
+    "not_interested": "Pas intéressé",
+    "not_interested_done": "Noté",
+    "not_interested_hint": "Nous montrerons moins de musique comme celle-ci.",
+    "mark_as_ai": "Marquer comme IA",
+    "mark_as_ai_done": "Marqué comme IA",
+    "mark_as_ai_hint": "Masqué comme IA. Les morceaux du même uploader sont aussi masqués.",
+    "mark_remaining_ai": "Marquer les restants comme IA",
+    "mark_remaining_ai_done": "Morceaux restants marqués comme IA"
   },
   "home": {
     "speedDial": "Accès rapide",
@@ -846,7 +854,9 @@
     "holding_pattern_no_track": "Lance d'abord un titre.",
     "holding_pattern_too_short": "Ce titre est trop court pour répéter une section.",
     "holding_pattern_start_first": "Définis d'abord un point de départ.",
-    "holding_pattern_end_too_early": "La fin doit être au moins une seconde après le début."
+    "holding_pattern_end_too_early": "La fin doit être au moins une seconde après le début.",
+    "ai_skipped_toast": "Passé : détecté comme IA.",
+    "ai_detected_blocked_toast": "Ce morceau a été détecté comme généré par IA. Désactivez la détection IA dans les Paramètres pour le lire."
   },
   "playlist": {
     "cover": {
@@ -944,7 +954,8 @@
       "overlay": "Overlay",
       "privacy": "Confidentialité",
       "discord": "Discord RPC",
-      "youtube": "YouTube"
+      "youtube": "YouTube",
+      "filtering": "Filtres"
     },
     "playback": {
       "description": "Comportement de la file d'attente, actions au clic et sortie audio."
@@ -1733,6 +1744,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Détection IA",
+      "description": "Masque et passe les morceaux sortis en 2023 ou après clairement générés par IA. Métadonnées uniquement — l'audio n'est jamais analysé."
+    },
+    "filtering": {
+      "description": "Détection IA et morceaux à ne pas recommander.",
+      "section_detection": "Détection IA",
+      "hidden_ai": {
+        "title": "Morceaux IA masqués",
+        "empty": "Aucun morceau masqué.",
+        "wrong": "Détection erronée"
+      },
+      "not_interested": {
+        "title": "Pas intéressé",
+        "empty": "Aucun morceau marqué comme pas intéressé.",
+        "remove": "Retirer"
+      },
+      "ai_artists": {
+        "title": "Liste d'artistes IA intégrée",
+        "description": "Les morceaux de ces projets IA connus sont détectés automatiquement."
+      },
+      "reason": {
+        "artist": "Artiste IA connu",
+        "source-tag": "Étiquette source IA",
+        "title": "Le titre mentionne l'IA",
+        "channel": "Chaîne IA",
+        "description": "La description mentionne l'IA",
+        "mixed": "Détecté comme IA",
+        "old-release": "Sorti avant 2023",
+        "clean": "Aucun signal IA",
+        "manual": "Marqué comme IA"
+      },
+      "ai_uploaders": {
+        "marked_title": "Uploaders que vous avez bloqués"
+      }
     }
   },
   "toast": {

@@ -1,10 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   api,
+  toClientTrack,
   type ApiSearchItem,
   type PublicPlaylistSearchItem,
   type PublicProfileSearchItem,
 } from "@/shared/api";
+import {
+  scheduleAiChecks,
+  useAiHiddenChecker,
+  usePersonalizationStore,
+} from "@/features/personalization";
 
 export interface AirProfileSearchResultItem {
   type: "profile";
@@ -239,6 +245,24 @@ export function useSearchAll(
     trimmedQuery,
   ]);
 
+  // AI detection hides flagged songs, hand-marked songs and marked artists' songs here too.
+  const isHiddenAi = useAiHiddenChecker();
+  const visibleResults = useMemo(
+    () =>
+      results.filter((item) =>
+        item.type === "track" ? !isHiddenAi(toClientTrack(item as never)) : true,
+      ),
+    [results, isHiddenAi],
+  );
+
+  const aiDetection = usePersonalizationStore((state) => state.aiDetection);
+  useEffect(() => {
+    const trackItems = results.filter((item) => item.type === "track");
+    if (trackItems.length > 0) {
+      scheduleAiChecks(trackItems.map((item) => toClientTrack(item as never)));
+    }
+  }, [results, aiDetection]);
+
   const runNow = useCallback(() => {
     if (!canRun) return;
     const requestId = ++requestSeqRef.current;
@@ -246,7 +270,7 @@ export function useSearchAll(
   }, [fetchAll, canRun, trimmedQuery]);
 
   return {
-    items: results,
+    items: visibleResults,
     loading: isLoading,
     hasLoaded: loaded,
     partialWarning: warning,

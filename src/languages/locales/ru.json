@@ -235,7 +235,15 @@
     "playlist": "Playlist",
     "tracks_one": "{count} трек",
     "tracks_other": "{count} треков",
-    "buggy": "С багами"
+    "buggy": "С багами",
+    "not_interested": "Не интересно",
+    "not_interested_done": "Учтено",
+    "not_interested_hint": "Мы будем показывать меньше такой музыки.",
+    "mark_as_ai": "Пометить как ИИ",
+    "mark_as_ai_done": "Помечено как ИИ",
+    "mark_as_ai_hint": "Скрыто как ИИ. Песни того же загрузчика тоже скрыты.",
+    "mark_remaining_ai": "Пометить оставшиеся как ИИ",
+    "mark_remaining_ai_done": "Оставшиеся песни помечены как ИИ"
   },
   "home": {
     "speedDial": "Быстрый доступ",
@@ -854,7 +862,9 @@
     "holding_pattern_no_track": "Сначала включите трек.",
     "holding_pattern_too_short": "Этот трек слишком короткий для повтора фрагмента.",
     "holding_pattern_start_first": "Сначала задайте начальную точку.",
-    "holding_pattern_end_too_early": "Конец должен быть как минимум на секунду позже начала."
+    "holding_pattern_end_too_early": "Конец должен быть как минимум на секунду позже начала.",
+    "ai_skipped_toast": "Пропущено: обнаружен ИИ.",
+    "ai_detected_blocked_toast": "Эта песня определена как созданная ИИ. Чтобы включить её, отключите определение ИИ в настройках."
   },
   "playlist": {
     "cover": {
@@ -952,7 +962,8 @@
       "overlay": "Оверлей",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Конфиденциальность"
+      "privacy": "Конфиденциальность",
+      "filtering": "Фильтры"
     },
     "playback": {
       "description": "Поведение очереди, действия по клику и вывод звука."
@@ -1762,6 +1773,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Определение ИИ",
+      "description": "Скрывает и пропускает песни, выпущенные в 2023 году или позже и явно созданные ИИ. Только метаданные — звук не анализируется."
+    },
+    "filtering": {
+      "description": "Определение ИИ и песни, которые не нужно рекомендовать.",
+      "section_detection": "Определение ИИ",
+      "hidden_ai": {
+        "title": "Скрытые песни ИИ",
+        "empty": "Скрытых песен нет.",
+        "wrong": "Ошибочное определение"
+      },
+      "not_interested": {
+        "title": "Не интересно",
+        "empty": "Нет песен, отмеченных как «Не интересно».",
+        "remove": "Убрать"
+      },
+      "ai_artists": {
+        "title": "Встроенный список ИИ-исполнителей",
+        "description": "Песни этих известных ИИ-проектов определяются автоматически."
+      },
+      "reason": {
+        "artist": "Известный ИИ-исполнитель",
+        "source-tag": "Тег источника ИИ",
+        "title": "В названии упомянут ИИ",
+        "channel": "ИИ-канал",
+        "description": "В описании упомянут ИИ",
+        "mixed": "Определено как ИИ",
+        "old-release": "Выпущено до 2023 года",
+        "clean": "Признаков ИИ нет",
+        "manual": "Помечено как ИИ"
+      },
+      "ai_uploaders": {
+        "marked_title": "Заблокированные вами загрузчики"
+      }
     }
   },
   "toast": {

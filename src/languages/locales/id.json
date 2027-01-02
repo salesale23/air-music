@@ -230,7 +230,15 @@
     "tracks_other": "{count} lagu",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Bermasalah"
+    "buggy": "Bermasalah",
+    "not_interested": "Tidak tertarik",
+    "not_interested_done": "Dicatat",
+    "not_interested_hint": "Kami akan menampilkan lebih sedikit musik seperti ini.",
+    "mark_as_ai": "Tandai sebagai AI",
+    "mark_as_ai_done": "Ditandai sebagai AI",
+    "mark_as_ai_hint": "Disembunyikan sebagai AI. Lagu dari pengunggah yang sama juga disembunyikan.",
+    "mark_remaining_ai": "Tandai sisanya sebagai AI",
+    "mark_remaining_ai_done": "Lagu tersisa ditandai sebagai AI"
   },
   "home": {
     "speedDial": "Akses cepat",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "Putar lagu terlebih dahulu.",
     "holding_pattern_too_short": "Lagu ini terlalu pendek untuk mengulang bagian.",
     "holding_pattern_start_first": "Atur titik awal terlebih dahulu.",
-    "holding_pattern_end_too_early": "Titik akhir harus setidaknya satu detik setelah titik awal."
+    "holding_pattern_end_too_early": "Titik akhir harus setidaknya satu detik setelah titik awal.",
+    "ai_skipped_toast": "Dilewati: terdeteksi sebagai AI.",
+    "ai_detected_blocked_toast": "Lagu ini terdeteksi sebagai AI. Matikan deteksi AI di Pengaturan untuk memutarnya."
   },
   "playlist": {
     "cover": {
@@ -937,7 +947,8 @@
       "overlay": "Overlay",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Privasi"
+      "privacy": "Privasi",
+      "filtering": "Penyaringan"
     },
     "playback": {
       "description": "Perilaku antrean, aksi klik, dan keluaran audio."
@@ -1719,6 +1730,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Deteksi AI",
+      "description": "Sembunyikan dan lewati lagu rilis 2023 atau setelahnya yang jelas dibuat AI. Hanya metadata — audio tidak pernah dianalisis."
+    },
+    "filtering": {
+      "description": "Deteksi AI dan lagu yang tidak ingin Anda direkomendasikan.",
+      "section_detection": "Deteksi AI",
+      "hidden_ai": {
+        "title": "Lagu AI tersembunyi",
+        "empty": "Tidak ada lagu yang disembunyikan.",
+        "wrong": "Deteksi keliru"
+      },
+      "not_interested": {
+        "title": "Tidak tertarik",
+        "empty": "Tidak ada lagu yang ditandai tidak tertarik.",
+        "remove": "Hapus"
+      },
+      "ai_artists": {
+        "title": "Daftar artis AI bawaan",
+        "description": "Lagu dari proyek AI terkenal ini terdeteksi otomatis."
+      },
+      "reason": {
+        "artist": "Artis AI dikenal",
+        "source-tag": "Tag sumber AI",
+        "title": "Judul menyebut AI",
+        "channel": "Kanal AI",
+        "description": "Deskripsi menyebut AI",
+        "mixed": "Terdeteksi sebagai AI",
+        "old-release": "Rilis sebelum 2023",
+        "clean": "Tidak ada sinyal AI",
+        "manual": "Ditandai sebagai AI"
+      },
+      "ai_uploaders": {
+        "marked_title": "Pengunggah yang Anda blokir"
+      }
     }
   },
   "toast": {

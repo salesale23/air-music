@@ -230,7 +230,15 @@
     "tracks_other": "{count} snitte",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Foutief"
+    "buggy": "Foutief",
+    "not_interested": "Nie belangstel nie",
+    "not_interested_done": "Genoteer",
+    "not_interested_hint": "Ons sal minder musiek soos hierdie wys.",
+    "mark_as_ai": "Merk as KI",
+    "mark_as_ai_done": "As KI gemerk",
+    "mark_as_ai_hint": "As KI versteek. Liedjies van dieselfde oplaaier word ook versteek.",
+    "mark_remaining_ai": "Merk oorblywendes as KI",
+    "mark_remaining_ai_done": "Oorblywende liedjies as KI gemerk"
   },
   "home": {
     "speedDial": "Vinnige keuses",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "Speel eers 'n liedjie.",
     "holding_pattern_too_short": "Hierdie liedjie is te kort om 'n gedeelte te herhaal.",
     "holding_pattern_start_first": "Stel eers 'n beginpunt.",
-    "holding_pattern_end_too_early": "Die einde moet minstens een sekonde na die begin wees."
+    "holding_pattern_end_too_early": "Die einde moet minstens een sekonde na die begin wees.",
+    "ai_skipped_toast": "Oorgeslaan: as KI bespeur.",
+    "ai_detected_blocked_toast": "Hierdie liedjie is as KI bespeur. Skakel KI-opsporing in Instellings af om dit te speel."
   },
   "playlist": {
     "cover": {
@@ -949,7 +959,8 @@
       "overlay": "Oorlegvenster",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Privaatheid"
+      "privacy": "Privaatheid",
+      "filtering": "Filtering"
     },
     "playback": {
       "description": "Gedrag van die tou, klikaksies en klankuitvoer."
@@ -1706,6 +1717,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "KI-opsporing",
+      "description": "Versteek en slaan liedjies oor wat in 2023 of later vrygestel is en duidelik KI-geskep is. Slegs metadata — klank word nooit ontleed nie."
+    },
+    "filtering": {
+      "description": "KI-opsporing en liedjies wat jy nie aanbeveel wil hê nie.",
+      "section_detection": "KI-opsporing",
+      "hidden_ai": {
+        "title": "Versteekte KI-liedjies",
+        "empty": "Geen liedjies is versteek nie.",
+        "wrong": "Verkeerde bespeuring"
+      },
+      "not_interested": {
+        "title": "Nie belangstel nie",
+        "empty": "Geen liedjies as nie-belangstel gemerk nie.",
+        "remove": "Verwyder"
+      },
+      "ai_artists": {
+        "title": "Ingeboude KI-kunstenaarlys",
+        "description": "Liedjies van hierdie bekende KI-projekte word outomaties bespeur."
+      },
+      "reason": {
+        "artist": "Bekende KI-kunstenaar",
+        "source-tag": "KI-bronetiket",
+        "title": "Titel noem KI",
+        "channel": "KI-kanaal",
+        "description": "Beskrywing noem KI",
+        "mixed": "As KI bespeur",
+        "old-release": "Voor 2023 vrygestel",
+        "clean": "Geen KI-seine",
+        "manual": "As KI gemerk"
+      },
+      "ai_uploaders": {
+        "marked_title": "Oplaaiers wat jy geblokkeer het"
+      }
     }
   },
   "toast": {

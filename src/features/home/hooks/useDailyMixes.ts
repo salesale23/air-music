@@ -11,6 +11,12 @@ import type { CollectionPageData } from "@/features/collection/hooks/useCollecti
 import { loadWithRetry, useSessionOwner } from "./sessionAwareLoad";
 import { freshFor, useCachedResource } from "@/shared/cache/useCachedResource";
 import { loadHomeFeed } from "../homeFeedService";
+import {
+  applyNotInterested,
+  filterAiHidden,
+  scheduleAiChecks,
+  usePersonalizationStore,
+} from "@/features/personalization";
 
 // The api supplies each mix's artists and tracks. The cover comes from the
 // first track that has one, while the subtitle is assembled from the artists.
@@ -174,14 +180,37 @@ export function useDailyMixes() {
   );
 
   const hiddenItems = useHiddenStore((state) => state.items);
-  const visibleMixes = useMemo(
-    () => (cached.data ? withoutHidden(cached.data, hiddenItems) : NO_MIXES),
-    [cached.data, hiddenItems],
-  );
+  const aiDetection = usePersonalizationStore((state) => state.aiDetection);
+  const aiResults = usePersonalizationStore((state) => state.aiResults);
+  const aiOverrides = usePersonalizationStore((state) => state.aiOverrides);
+  const aiUploaders = usePersonalizationStore((state) => state.aiUploaders);
+  const notInterested = usePersonalizationStore((state) => state.notInterested);
+  // Mixes hide AI songs and Not Interested entries and show less similar music.
+  const visibleMixes = useMemo(() => {
+    const base = cached.data ? withoutHidden(cached.data, hiddenItems) : NO_MIXES;
+    return base.flatMap((mix) => {
+      const tracks = applyNotInterested(filterAiHidden(mix.tracks), notInterested);
+      if (tracks.length === 0) return [];
+      return [
+        {
+          ...mix,
+          tracks,
+          trackCount: tracks.length,
+          coverUrl: tracks.find((track) => track.coverUrl)?.coverUrl ?? mix.coverUrl,
+        },
+      ];
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cached.data, hiddenItems, aiDetection, aiResults, aiOverrides, aiUploaders, notInterested]);
 
   useEffect(() => {
     primeMixCollections(visibleMixes);
   }, [visibleMixes]);
+
+  useEffect(() => {
+    const tracks = visibleMixes.flatMap((mix) => mix.tracks);
+    if (tracks.length > 0) scheduleAiChecks(tracks);
+  }, [visibleMixes, aiDetection]);
 
   return { data: visibleMixes, isLoading: cached.isLoading };
 }

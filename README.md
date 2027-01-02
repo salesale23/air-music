@@ -4,12 +4,12 @@ Air is a desktop music player for Windows and Linux. It streams from YouTube Mus
 
 ## Download
 
-Latest release: **1.3.5** — see [all releases](https://github.com/salesale23/air-music/releases/latest).
+Latest release: **1.3.6** — see [all releases](https://github.com/salesale23/air-music/releases/latest).
 
 | Platform | Download |
 |---|---|
-| Windows (x64) | [Air_1.3.5_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest) |
-| Linux (x64) | [Air_1.3.5_amd64.AppImage](https://github.com/salesale23/air-music/releases/latest) |
+| Windows (x64) | [Air_1.3.6_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest) |
+| Linux (x64) | [Air_1.3.6_amd64.AppImage](https://github.com/salesale23/air-music/releases/latest) |
 
 Air updates itself from these releases (Windows and Linux), so you only need to install it once.
 
@@ -17,7 +17,7 @@ Air updates itself from these releases (Windows and Linux), so you only need to 
 
 Needs Windows 10 or 11 (x64). The WebView2 runtime it uses is already installed on both.
 
-1. Download [Air_1.3.5_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest) and run it.
+1. Download [Air_1.3.6_x64-setup.exe](https://github.com/salesale23/air-music/releases/latest) and run it.
 2. If Windows SmartScreen shows **"Windows protected your PC"**, click **More info**, then **Run anyway**. The installer is not code-signed, so Windows shows this warning for an unrecognised app.
 3. Follow the installer, then open Air from the Start menu or desktop shortcut.
 
@@ -40,15 +40,15 @@ On Ubuntu 24.04+, Linux Mint 22+ and Debian 13+, the FUSE 2 package is called `l
 ### Run the AppImage
 
 ```bash
-chmod +x Air_1.3.5_amd64.AppImage
-./Air_1.3.5_amd64.AppImage
+chmod +x Air_1.3.6_amd64.AppImage
+./Air_1.3.6_amd64.AppImage
 ```
 
 If FUSE 2 is not available, run it without FUSE:
 
 ```bash
-chmod +x Air_1.3.5_amd64.AppImage
-./Air_1.3.5_amd64.AppImage --appimage-extract-and-run
+chmod +x Air_1.3.6_amd64.AppImage
+./Air_1.3.6_amd64.AppImage --appimage-extract-and-run
 ```
 
 Optionally install `libayatana-appindicator3` (or `libappindicator-gtk3` on older distros) for the tray icon.

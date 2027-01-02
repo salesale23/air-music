@@ -36,8 +36,14 @@ import {
   RetryButton as Retry,
   ListPanel as Panel,
   overlayScrollbar as fadeScrollbar,
+  showToast,
 } from "@/shared/ui";
 import { useLikesCover as useLikedCover } from "../hooks/useLikesCover";
+import {
+  scheduleAiChecks,
+  useAiHiddenChecker,
+  usePersonalizationStore,
+} from "@/features/personalization";
 import { useSavedTracksStore as useSavedStore } from "../saved";
 import { isSavedTrack as isSaved } from "@/shared/media/saved";
 import { useAuthStore as useAuth } from "@/features/auth";
@@ -54,6 +60,7 @@ import {
   LuTrash2 as IconTrash,
   LuText as IconText,
   LuShuffle as IconShuffle,
+  LuSparkles as IconMarkAi,
 } from "react-icons/lu";
 import Btn from "@/shared/ui/Button";
 import Menu from "@/shared/ui/DropdownMenu";
@@ -1111,12 +1118,19 @@ function PlaylistScreen() {
   const sortedActive = sortState.option !== BASE_SORT;
   const searchState = useSearchModel(orderedTracks, routeId);
   const filtering = searchState.matches !== null;
-  const rows = useMem(
-    () =>
+  const isHiddenAi = useAiHiddenChecker();
+  const aiDetection = usePersonalizationStore((state) => state.aiDetection);
+  // Songs in playlists are checked in the background; flagged ones drop out of the list live.
+  useEff(() => {
+    if (orderedTracks.length > 0) scheduleAiChecks(orderedTracks);
+  }, [orderedTracks, aiDetection]);
+  const rows = useMem(() => {
+    const base =
       searchState.matches ??
-      orderedTracks.map((item, index) => ({ track: item, index })),
-    [searchState.matches, orderedTracks],
-  );
+      orderedTracks.map((item, index) => ({ track: item, index }));
+    // AI-detected songs, hand-marked songs and songs by marked artists stay saved but hidden.
+    return base.filter((row) => !isHiddenAi(row.track));
+  }, [searchState.matches, orderedTracks, isHiddenAi]);
 
   // results start at the top, not wherever the full list was scrolled to
   useEff(() => {
@@ -1173,6 +1187,23 @@ function PlaylistScreen() {
   const { sharePlaylist } = useVisibility();
 
   const deviceLibrary = playlistKey === DEVICE_LIBRARY_ID;
+
+  // One click hides every song still shown in this playlist as AI (and blocks their uploaders too).
+  const markRemainingAsAi = useCb(() => {
+    const remaining = rows.map((row) => row.track);
+    if (remaining.length === 0) return;
+    const store = usePersonalizationStore.getState();
+    const undo = store.markTracksAsAi(remaining);
+    showToast(tr("common.mark_remaining_ai_done"), "checkmark", {
+      description: tr("common.mark_as_ai_hint"),
+      action: {
+        label: tr("common.undo"),
+        onClick: () => usePersonalizationStore.getState().undoMarkAi(undo),
+      },
+    });
+    engine.applyAiDetectionChange();
+  }, [rows, tr]);
+
   const editable =
     !deviceLibrary &&
     !likedView &&
@@ -1450,6 +1481,22 @@ function PlaylistScreen() {
                           {tr("common.add_to_queue")}
                         </span>
                       </Btn>
+                      {aiDetection &&
+                        !likedView &&
+                        !deviceLibrary &&
+                        rows.length > 0 && (
+                          <Btn
+                            variant="secondary"
+                            onClick={markRemainingAsAi}
+                            className={queueClass}
+                            title={tr("common.mark_remaining_ai")}
+                          >
+                            <IconMarkAi size={16} />
+                            <span className={CLIP_TEXT}>
+                              {tr("common.mark_remaining_ai")}
+                            </span>
+                          </Btn>
+                        )}
                       <SortMenu
                         sort={sortState}
                         disabled={baseTracks.length < 2}

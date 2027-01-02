@@ -230,7 +230,15 @@
     "tracks_other": "{count} ट्रैक",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "त्रुटिपूर्ण"
+    "buggy": "त्रुटिपूर्ण",
+    "not_interested": "रुचि नहीं",
+    "not_interested_done": "नोट किया",
+    "not_interested_hint": "हम ऐसा संगीत कम दिखाएँगे।",
+    "mark_as_ai": "AI के रूप में चिह्नित करें",
+    "mark_as_ai_done": "AI के रूप में चिह्नित",
+    "mark_as_ai_hint": "AI के रूप में छिपाया गया। उसी अपलोडर के गाने भी छिपाए जाते हैं।",
+    "mark_remaining_ai": "बाकी गानों को AI के रूप में चिह्नित करें",
+    "mark_remaining_ai_done": "बाकी गाने AI के रूप में चिह्नित"
   },
   "home": {
     "speedDial": "स्पीड डायल",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "पहले कोई गाना चलाएँ।",
     "holding_pattern_too_short": "यह गाना किसी हिस्से को दोहराने के लिए बहुत छोटा है।",
     "holding_pattern_start_first": "पहले शुरुआत का बिंदु तय करें।",
-    "holding_pattern_end_too_early": "अंत शुरुआत के कम से कम एक सेकंड बाद होना चाहिए।"
+    "holding_pattern_end_too_early": "अंत शुरुआत के कम से कम एक सेकंड बाद होना चाहिए।",
+    "ai_skipped_toast": "छोड़ा गया: AI के रूप में पहचाना गया।",
+    "ai_detected_blocked_toast": "यह गाना AI के रूप में पहचाना गया है। इसे चलाने के लिए सेटिंग में AI पहचान बंद करें।"
   },
   "playlist": {
     "cover": {
@@ -949,7 +959,8 @@
       "overlay": "ओवरले",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "प्राइवेसी"
+      "privacy": "प्राइवेसी",
+      "filtering": "फ़िल्टर"
     },
     "playback": {
       "description": "क्यू का व्यवहार, क्लिक करने पर क्या हो और ऑडियो आउटपुट।"
@@ -1706,6 +1717,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "AI पहचान",
+      "description": "2023 या उसके बाद रिलीज़ हुए स्पष्ट रूप से AI-निर्मित गानों को छिपाएँ और छोड़ें। केवल मेटाडेटा — ऑडियो का विश्लेषण नहीं होता।"
+    },
+    "filtering": {
+      "description": "AI पहचान और वे गाने जो आप सुझाव में नहीं चाहते।",
+      "section_detection": "AI पहचान",
+      "hidden_ai": {
+        "title": "छिपे AI गाने",
+        "empty": "कोई गाना छिपा नहीं है।",
+        "wrong": "गलत पहचान"
+      },
+      "not_interested": {
+        "title": "रुचि नहीं",
+        "empty": "कोई गाना रुचि नहीं के रूप में चिह्नित नहीं।",
+        "remove": "हटाएँ"
+      },
+      "ai_artists": {
+        "title": "अंतर्निहित AI कलाकार सूची",
+        "description": "इन ज्ञात AI प्रोजेक्ट्स के गाने अपने आप पहचाने जाते हैं।"
+      },
+      "reason": {
+        "artist": "ज्ञात AI कलाकार",
+        "source-tag": "AI स्रोत टैग",
+        "title": "शीर्षक में AI का उल्लेख",
+        "channel": "AI चैनल",
+        "description": "विवरण में AI का उल्लेख",
+        "mixed": "AI के रूप में पहचाना गया",
+        "old-release": "2023 से पहले रिलीज़",
+        "clean": "कोई AI संकेत नहीं",
+        "manual": "AI के रूप में चिह्नित"
+      },
+      "ai_uploaders": {
+        "marked_title": "आपके द्वारा ब्लॉक किए गए अपलोडर"
+      }
     }
   },
   "toast": {

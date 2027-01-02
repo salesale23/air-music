@@ -235,7 +235,15 @@
     "playlist": "Playlist",
     "tracks_one": "{count} utwór",
     "tracks_other": "{count} utworu",
-    "buggy": "Z błędami"
+    "buggy": "Z błędami",
+    "not_interested": "Nie interesuje mnie",
+    "not_interested_done": "Zapisano",
+    "not_interested_hint": "Będziemy pokazywać mniej takiej muzyki.",
+    "mark_as_ai": "Oznacz jako AI",
+    "mark_as_ai_done": "Oznaczono jako AI",
+    "mark_as_ai_hint": "Ukryto jako AI. Utwory tego samego uploadera też są ukryte.",
+    "mark_remaining_ai": "Oznacz pozostałe jako AI",
+    "mark_remaining_ai_done": "Pozostałe utwory oznaczone jako AI"
   },
   "home": {
     "speedDial": "Szybki dostęp",
@@ -844,7 +852,9 @@
     "holding_pattern_no_track": "Najpierw odtwórz utwór.",
     "holding_pattern_too_short": "Ten utwór jest za krótki, aby zapętlić fragment.",
     "holding_pattern_start_first": "Najpierw ustaw punkt początkowy.",
-    "holding_pattern_end_too_early": "Koniec musi przypadać co najmniej sekundę po początku."
+    "holding_pattern_end_too_early": "Koniec musi przypadać co najmniej sekundę po początku.",
+    "ai_skipped_toast": "Pominięto: wykryto AI.",
+    "ai_detected_blocked_toast": "Ten utwór został wykryty jako AI. Wyłącz wykrywanie AI w Ustawieniach, aby go odtworzyć."
   },
   "playlist": {
     "cover": {
@@ -942,7 +952,8 @@
       "overlay": "Nakładka",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Prywatność"
+      "privacy": "Prywatność",
+      "filtering": "Filtry"
     },
     "playback": {
       "description": "Działanie kolejki, akcje po kliknięciu i wyjście audio."
@@ -1727,6 +1738,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Wykrywanie AI",
+      "description": "Ukrywa i pomija utwory wydane w 2023 roku lub później, które są wyraźnie wygenerowane przez AI. Tylko metadane — dźwięk nie jest analizowany."
+    },
+    "filtering": {
+      "description": "Wykrywanie AI i utwory, których nie chcesz w polecanych.",
+      "section_detection": "Wykrywanie AI",
+      "hidden_ai": {
+        "title": "Ukryte utwory AI",
+        "empty": "Brak ukrytych utworów.",
+        "wrong": "Błędne wykrycie"
+      },
+      "not_interested": {
+        "title": "Nie interesuje mnie",
+        "empty": "Brak utworów oznaczonych jako nieinteresujące.",
+        "remove": "Usuń"
+      },
+      "ai_artists": {
+        "title": "Wbudowana lista artystów AI",
+        "description": "Utwory tych znanych projektów AI są wykrywane automatycznie."
+      },
+      "reason": {
+        "artist": "Znany artysta AI",
+        "source-tag": "Tag źródła AI",
+        "title": "Tytuł wspomina AI",
+        "channel": "Kanał AI",
+        "description": "Opis wspomina AI",
+        "mixed": "Wykryto jako AI",
+        "old-release": "Wydany przed 2023",
+        "clean": "Brak sygnałów AI",
+        "manual": "Oznaczono jako AI"
+      },
+      "ai_uploaders": {
+        "marked_title": "Zablokowani przez Ciebie uploaderzy"
+      }
     }
   },
   "toast": {

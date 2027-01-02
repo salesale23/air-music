@@ -231,7 +231,15 @@
     "song": "Song",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Con bug"
+    "buggy": "Con bug",
+    "not_interested": "Non mi interessa",
+    "not_interested_done": "Annotato",
+    "not_interested_hint": "Mostreremo meno musica come questa.",
+    "mark_as_ai": "Segna come IA",
+    "mark_as_ai_done": "Segnato come IA",
+    "mark_as_ai_hint": "Nascosto come IA. Anche i brani dello stesso uploader vengono nascosti.",
+    "mark_remaining_ai": "Segna i restanti come IA",
+    "mark_remaining_ai_done": "Brani restanti segnati come IA"
   },
   "home": {
     "speedDial": "Accesso rapido",
@@ -840,7 +848,9 @@
     "holding_pattern_no_track": "Riproduci prima un brano.",
     "holding_pattern_too_short": "Questo brano è troppo corto per ripetere una sezione.",
     "holding_pattern_start_first": "Imposta prima un punto di inizio.",
-    "holding_pattern_end_too_early": "La fine deve essere almeno un secondo dopo l'inizio."
+    "holding_pattern_end_too_early": "La fine deve essere almeno un secondo dopo l'inizio.",
+    "ai_skipped_toast": "Saltato: rilevato come IA.",
+    "ai_detected_blocked_toast": "Questo brano è stato rilevato come IA. Disattiva il rilevamento IA nelle Impostazioni per riprodurlo."
   },
   "playlist": {
     "cover": {
@@ -938,7 +948,8 @@
       "overlay": "Overlay",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "filtering": "Filtri"
     },
     "playback": {
       "description": "Comportamento della coda, azioni al clic e uscita audio."
@@ -1721,6 +1732,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Rilevamento IA",
+      "description": "Nasconde e salta i brani usciti nel 2023 o dopo chiaramente generati da IA. Solo metadati: l'audio non viene mai analizzato."
+    },
+    "filtering": {
+      "description": "Rilevamento IA e brani da non consigliare.",
+      "section_detection": "Rilevamento IA",
+      "hidden_ai": {
+        "title": "Brani IA nascosti",
+        "empty": "Nessun brano nascosto.",
+        "wrong": "Rilevamento errato"
+      },
+      "not_interested": {
+        "title": "Non mi interessa",
+        "empty": "Nessun brano segnato come non interessante.",
+        "remove": "Rimuovi"
+      },
+      "ai_artists": {
+        "title": "Elenco artisti IA integrato",
+        "description": "I brani di questi noti progetti IA vengono rilevati automaticamente."
+      },
+      "reason": {
+        "artist": "Artista IA noto",
+        "source-tag": "Tag sorgente IA",
+        "title": "Il titolo cita l'IA",
+        "channel": "Canale IA",
+        "description": "La descrizione cita l'IA",
+        "mixed": "Rilevato come IA",
+        "old-release": "Uscito prima del 2023",
+        "clean": "Nessun segnale IA",
+        "manual": "Segnato come IA"
+      },
+      "ai_uploaders": {
+        "marked_title": "Uploader che hai bloccato"
+      }
     }
   },
   "toast": {

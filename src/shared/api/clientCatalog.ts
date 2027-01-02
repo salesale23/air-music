@@ -162,12 +162,12 @@ export const clientCatalog = {
     );
   },
 
-  getTrack(id: string): Promise<TrackDetails> {
+  getTrack(id: string, signal?: AbortSignal): Promise<TrackDetails> {
     if (isLocalStarterTrackId(id)) {
       const local = localStarterTrackById(id);
       if (local) return Promise.resolve(toContractLocalTrack(local));
     }
-    return catalogFor(id).getTrack(id);
+    return catalogFor(id).getTrack(id, signal);
   },
 
   /**

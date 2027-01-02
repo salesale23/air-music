@@ -230,7 +230,15 @@
     "tracks_other": "{count} songs",
     "artist": "Performer",
     "playlist": "Playlist",
-    "buggy": "Glitchy"
+    "buggy": "Glitchy",
+    "not_interested": "Not interested",
+    "not_interested_done": "Noted",
+    "not_interested_hint": "We'll show less music like this.",
+    "mark_as_ai": "Mark as AI",
+    "mark_as_ai_done": "Marked as AI",
+    "mark_as_ai_hint": "Hidden as AI. Songs from the same uploader are hidden too.",
+    "mark_remaining_ai": "Mark remaining as AI",
+    "mark_remaining_ai_done": "Remaining songs marked as AI"
   },
   "home": {
     "speedDial": "Quick picks",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "Start playing a track first.",
     "holding_pattern_too_short": "This track is too short for a looped passage.",
     "holding_pattern_start_first": "Mark a beginning first.",
-    "holding_pattern_end_too_early": "The end has to be at least one second after the beginning."
+    "holding_pattern_end_too_early": "The end has to be at least one second after the beginning.",
+    "ai_skipped_toast": "Skipped: detected as AI.",
+    "ai_detected_blocked_toast": "This song has been detected as being AI. Turn off AI detection in Settings to play it."
   },
   "playlist": {
     "cover": {
@@ -949,7 +959,8 @@
       "overlay": "Floating widget",
       "discord": "Discord status",
       "youtube": "YouTube login",
-      "privacy": "Data and privacy"
+      "privacy": "Data and privacy",
+      "filtering": "Filtering"
     },
     "playback": {
       "description": "How the queue behaves, what clicks do, and where sound comes out."
@@ -1706,6 +1717,42 @@
     "romanized_lyrics": {
       "title": "Phonetic lyrics",
       "description": "Show Latin-script transliteration beneath lines in Japanese, Korean, Chinese, Cyrillic and other writing systems."
+    },
+    "ai_detection": {
+      "title": "AI detection",
+      "description": "Hide and skip songs released in 2023 or later that are clearly AI-generated. Metadata only — audio is never analysed."
+    },
+    "filtering": {
+      "description": "AI detection and songs you don't want recommended.",
+      "section_detection": "AI detection",
+      "hidden_ai": {
+        "title": "Hidden AI songs",
+        "empty": "No songs are hidden.",
+        "wrong": "Wrong detection"
+      },
+      "not_interested": {
+        "title": "Not interested",
+        "empty": "No songs marked as not interested.",
+        "remove": "Remove"
+      },
+      "ai_artists": {
+        "title": "Built-in AI artist list",
+        "description": "Songs by these known AI projects are detected automatically."
+      },
+      "reason": {
+        "artist": "Known AI artist",
+        "source-tag": "AI source tag",
+        "title": "Title mentions AI",
+        "channel": "AI channel",
+        "description": "Description mentions AI",
+        "mixed": "Detected as AI",
+        "old-release": "Released before 2023",
+        "clean": "No AI signals",
+        "manual": "Marked as AI"
+      },
+      "ai_uploaders": {
+        "marked_title": "Uploaders you blocked"
+      }
     }
   },
   "toast": {

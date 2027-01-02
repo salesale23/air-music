@@ -230,7 +230,15 @@
     "tracks_other": "{count} track-uri",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Cu buguri"
+    "buggy": "Cu buguri",
+    "not_interested": "Nu mă interesează",
+    "not_interested_done": "Notat",
+    "not_interested_hint": "Vom arăta mai puțină muzică de acest fel.",
+    "mark_as_ai": "Marchează ca AI",
+    "mark_as_ai_done": "Marcat ca AI",
+    "mark_as_ai_hint": "Ascuns ca AI. Piesele aceluiași uploader sunt ascunse și ele.",
+    "mark_remaining_ai": "Marchează restul ca AI",
+    "mark_remaining_ai_done": "Piesele rămase au fost marcate ca AI"
   },
   "home": {
     "speedDial": "Acces rapid",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "Redă mai întâi o melodie.",
     "holding_pattern_too_short": "Această melodie este prea scurtă pentru a repeta o secțiune.",
     "holding_pattern_start_first": "Setează mai întâi un punct de început.",
-    "holding_pattern_end_too_early": "Sfârșitul trebuie să fie la cel puțin o secundă după început."
+    "holding_pattern_end_too_early": "Sfârșitul trebuie să fie la cel puțin o secundă după început.",
+    "ai_skipped_toast": "Sărit: detectat ca AI.",
+    "ai_detected_blocked_toast": "Această piesă a fost detectată ca AI. Dezactivează detectarea AI din Setări pentru a o reda."
   },
   "playlist": {
     "cover": {
@@ -937,7 +947,8 @@
       "overlay": "Overlay",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Confidențialitate"
+      "privacy": "Confidențialitate",
+      "filtering": "Filtrare"
     },
     "playback": {
       "description": "Comportamentul cozii, acțiunile la click și ieșirea audio."
@@ -1706,6 +1717,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Detectare AI",
+      "description": "Ascunde și sare piesele lansate în 2023 sau mai târziu care sunt clar generate de AI. Doar metadate — audio nu este analizat niciodată."
+    },
+    "filtering": {
+      "description": "Detectarea AI și piesele pe care nu vrei să le primești recomandate.",
+      "section_detection": "Detectare AI",
+      "hidden_ai": {
+        "title": "Piese AI ascunse",
+        "empty": "Nicio piesă ascunsă.",
+        "wrong": "Detectare greșită"
+      },
+      "not_interested": {
+        "title": "Nu mă interesează",
+        "empty": "Nicio piesă marcată ca nu mă interesează.",
+        "remove": "Elimină"
+      },
+      "ai_artists": {
+        "title": "Lista integrată de artiști AI",
+        "description": "Piesele acestor proiecte AI cunoscute sunt detectate automat."
+      },
+      "reason": {
+        "artist": "Artist AI cunoscut",
+        "source-tag": "Etichetă sursă AI",
+        "title": "Titlul menționează AI",
+        "channel": "Canal AI",
+        "description": "Descrierea menționează AI",
+        "mixed": "Detectat ca AI",
+        "old-release": "Lansat înainte de 2023",
+        "clean": "Fără semnale AI",
+        "manual": "Marcat ca AI"
+      },
+      "ai_uploaders": {
+        "marked_title": "Uploaderii pe care i-ai blocat"
+      }
     }
   },
   "toast": {

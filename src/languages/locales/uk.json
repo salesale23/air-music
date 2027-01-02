@@ -235,7 +235,15 @@
     "playlist": "Playlist",
     "tracks_one": "{count} трек",
     "tracks_other": "{count} треків",
-    "buggy": "З багами"
+    "buggy": "З багами",
+    "not_interested": "Не цікавить",
+    "not_interested_done": "Записано",
+    "not_interested_hint": "Показуватимемо менше такої музики.",
+    "mark_as_ai": "Позначити як ШІ",
+    "mark_as_ai_done": "Позначено як ШІ",
+    "mark_as_ai_hint": "Приховано як ШІ. Пісні того самого завантажувача також приховано.",
+    "mark_remaining_ai": "Позначити решту як ШІ",
+    "mark_remaining_ai_done": "Решту пісень позначено як ШІ"
   },
   "home": {
     "speedDial": "Швидкий доступ",
@@ -854,7 +862,9 @@
     "holding_pattern_no_track": "Спочатку увімкніть трек.",
     "holding_pattern_too_short": "Цей трек закороткий для повтору фрагмента.",
     "holding_pattern_start_first": "Спочатку задайте початкову точку.",
-    "holding_pattern_end_too_early": "Кінець має бути щонайменше на секунду пізніше за початок."
+    "holding_pattern_end_too_early": "Кінець має бути щонайменше на секунду пізніше за початок.",
+    "ai_skipped_toast": "Пропущено: виявлено ШІ.",
+    "ai_detected_blocked_toast": "Цю пісню визначено як створену ШІ. Щоб відтворити її, вимкніть виявлення ШІ у Налаштуваннях."
   },
   "playlist": {
     "cover": {
@@ -952,7 +962,8 @@
       "overlay": "Оверлей",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Конфіденційність"
+      "privacy": "Конфіденційність",
+      "filtering": "Фільтри"
     },
     "playback": {
       "description": "Поведінка черги, дії за кліком та виведення звуку."
@@ -1762,6 +1773,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Виявлення ШІ",
+      "description": "Ховає й пропускає пісні, випущені 2023 року або пізніше, які явно створені ШІ. Лише метадані — звук ніколи не аналізується."
+    },
+    "filtering": {
+      "description": "Виявлення ШІ та пісні, які не варто рекомендувати.",
+      "section_detection": "Виявлення ШІ",
+      "hidden_ai": {
+        "title": "Приховані пісні ШІ",
+        "empty": "Прихованих пісень немає.",
+        "wrong": "Хибне виявлення"
+      },
+      "not_interested": {
+        "title": "Не цікавить",
+        "empty": "Немає пісень, позначених як «Не цікавить».",
+        "remove": "Прибрати"
+      },
+      "ai_artists": {
+        "title": "Вбудований список ШІ-виконавців",
+        "description": "Пісні цих відомих ШІ-проєктів виявляються автоматично."
+      },
+      "reason": {
+        "artist": "Відомий ШІ-виконавець",
+        "source-tag": "Тег джерела ШІ",
+        "title": "У назві згадано ШІ",
+        "channel": "ШІ-канал",
+        "description": "В описі згадано ШІ",
+        "mixed": "Визначено як ШІ",
+        "old-release": "Випущено до 2023 року",
+        "clean": "Ознак ШІ немає",
+        "manual": "Позначено як ШІ"
+      },
+      "ai_uploaders": {
+        "marked_title": "Завантажувачі, яких ви заблокували"
+      }
     }
   },
   "toast": {

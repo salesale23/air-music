@@ -230,7 +230,15 @@
     "tracks_other": "{count} 首歌曲",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "有BUG"
+    "buggy": "有BUG",
+    "not_interested": "不感兴趣",
+    "not_interested_done": "已记录",
+    "not_interested_hint": "我们会减少推荐类似的音乐。",
+    "mark_as_ai": "标记为 AI",
+    "mark_as_ai_done": "已标记为 AI",
+    "mark_as_ai_hint": "已作为 AI 隐藏，同一上传者的歌曲也会隐藏。",
+    "mark_remaining_ai": "将其余歌曲标记为 AI",
+    "mark_remaining_ai_done": "其余歌曲已标记为 AI"
   },
   "home": {
     "speedDial": "快速访问",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "请先播放一首歌。",
     "holding_pattern_too_short": "这首歌太短，无法循环一段。",
     "holding_pattern_start_first": "请先设置起点。",
-    "holding_pattern_end_too_early": "终点必须在起点之后至少一秒。"
+    "holding_pattern_end_too_early": "终点必须在起点之后至少一秒。",
+    "ai_skipped_toast": "已跳过：检测为 AI。",
+    "ai_detected_blocked_toast": "这首歌被检测为 AI 生成。请在设置中关闭 AI 检测以播放。"
   },
   "playlist": {
     "cover": {
@@ -949,7 +959,8 @@
       "overlay": "悬浮窗",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "隐私"
+      "privacy": "隐私",
+      "filtering": "过滤"
     },
     "playback": {
       "description": "播放队列行为、点击操作和音频输出。"
@@ -1706,6 +1717,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "AI 检测",
+      "description": "隐藏并跳过 2023 年或之后发布、明显由 AI 生成的歌曲。仅使用元数据——从不分析音频。"
+    },
+    "filtering": {
+      "description": "AI 检测以及不想被推荐的歌曲。",
+      "section_detection": "AI 检测",
+      "hidden_ai": {
+        "title": "已隐藏的 AI 歌曲",
+        "empty": "没有已隐藏的歌曲。",
+        "wrong": "误判"
+      },
+      "not_interested": {
+        "title": "不感兴趣",
+        "empty": "没有标记为不感兴趣的歌曲。",
+        "remove": "移除"
+      },
+      "ai_artists": {
+        "title": "内置 AI 艺人列表",
+        "description": "这些已知 AI 项目的歌曲会被自动检测。"
+      },
+      "reason": {
+        "artist": "已知 AI 艺人",
+        "source-tag": "AI 来源标签",
+        "title": "标题提及 AI",
+        "channel": "AI 频道",
+        "description": "描述提及 AI",
+        "mixed": "检测为 AI",
+        "old-release": "2023 年之前发布",
+        "clean": "无 AI 迹象",
+        "manual": "已标记为 AI"
+      },
+      "ai_uploaders": {
+        "marked_title": "你屏蔽的上传者"
+      }
     }
   },
   "toast": {

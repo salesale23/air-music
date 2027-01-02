@@ -1,6 +1,7 @@
 // Settings dialog tabs, kept in dialog order, plus the help document lookup.
 import { AccountTab } from "./AccountTab";
 import { PlaybackTab } from "./PlaybackTab";
+import { FilteringTab } from "./FilteringTab";
 import { ShortcutsTab } from "./ShortcutsTab";
 import { AppearanceTab } from "./AppearanceTab";
 import { StorageTab } from "./StorageTab";
@@ -14,6 +15,7 @@ import { helpDocById, HELP_DOCS, type HelpDocId } from "./helpDocs";
 export {
   AccountTab,
   PlaybackTab,
+  FilteringTab,
   ShortcutsTab,
   AppearanceTab,
   StorageTab,

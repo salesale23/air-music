@@ -52,6 +52,16 @@ import {
 import type { RadioSource as RadioOriginKind } from "@/shared/api/endpoints/catalog";
 import { radioPlayContext as buildRadioContext } from "@/shared/api/radioOrigin";
 import { isHiddenTrack as isHiddenQueueItem } from "../store/hiddenStore";
+import {
+  applyNotInterested,
+  filterAiHidden,
+  isAiHiddenNow,
+  isNotInterested,
+  onTrackFlaggedAsAi,
+  scheduleAiChecks,
+  usePersonalizationStore,
+  type AiCheckSource,
+} from "@/features/personalization";
 import { log as appendLog } from "@/shared/utils/logger";
 import {
   fetchGeniusLyrics as fetchGeniusFor,
@@ -544,6 +554,25 @@ function nextQueueIndex(
   return radioContext ? null : 0;
 }
 
+/** Background AI metadata check input for one queue track. */
+function aiCheckSourceOf(track: AudioItem): AiCheckSource {
+  return {
+    id: track.id,
+    title: track.title,
+    artists: track.artists,
+    artistList: track.artistList,
+    genre: track.genre,
+    tags: track.tags,
+    releaseDate: track.releaseDate,
+  };
+}
+
+/** Removes AI-hidden tracks and Not Interested songs from recommended / auto queues. */
+function filterRecommendedQueue(tracks: readonly AudioItem[]): AudioItem[] {
+  const entries = usePersonalizationStore.getState().notInterested;
+  return applyNotInterested(filterAiHidden(tracks), entries);
+}
+
 function blocksPlaybackByConnection(issue: string | null): boolean {
   return issue !== null && PLAYBACK_BLOCKING_ISSUES.has(issue);
 }
@@ -601,6 +630,7 @@ class PlayerEngine {
   private parkedGuest: ParkedGuestState | null = null;
   private mirroringTrackId: string | null = null;
   private failedMirrorIds = new Set<string>();
+  private unsubscribeAiFlag: (() => void) | null = null;
   /** Invoked when the host song currently being mirrored cannot be loaded on this device. */
   public onFollowError?: (info: { trackId: string }) => void;
 
@@ -609,6 +639,87 @@ class PlayerEngine {
     playerStoreApi.setState({ dispatch: boundDispatch });
     this.bindRuntimeHandlers();
     if (typeof window !== "undefined") this.attachBrowserBindings();
+    // A song found to be AI in the background is skipped right away (or removed from the upcoming queue).
+    this.unsubscribeAiFlag = onTrackFlaggedAsAi((trackId, result) => {
+      this.handleTrackFlaggedAsAi(trackId, result.reason);
+    });
+  }
+
+  private queueAiChecks(tracks: readonly AudioItem[]): void {
+    if (this.parkedGuest) return;
+    if (!usePersonalizationStore.getState().aiDetection) return;
+    const sources = tracks.filter((item) => item && item.id).map(aiCheckSourceOf);
+    if (sources.length > 0) scheduleAiChecks(sources, { front: true });
+  }
+
+  private handleTrackFlaggedAsAi(trackId: string, reason: string): void {
+    if (this.parkedGuest) return;
+    const state = playerStoreApi.getState();
+    const current = state.currentTrack;
+    if (current?.id === trackId) {
+      const translate = translatorFor(readLocaleCode());
+      appendLog("yellow", "playback", `skipped "${current.title}": detected as AI (${reason})`);
+      notifyToast(translate("player.ai_skipped_toast"), "info");
+      void this.skipNext();
+      return;
+    }
+    this.dropAiBlockedUpcoming();
+  }
+
+  /** Called when AI detection is switched on: stops a flagged song and clears flagged queue entries. */
+  public applyAiDetectionChange(): void {
+    if (this.parkedGuest) return;
+    const current = playerStoreApi.getState().currentTrack;
+    if (current && isAiHiddenNow(current)) {
+      const translate = translatorFor(readLocaleCode());
+      appendLog("yellow", "playback", `skipped "${current.title}": detected as AI`);
+      notifyToast(translate("player.ai_skipped_toast"), "info");
+      void this.skipNext();
+      return;
+    }
+    this.dropAiBlockedUpcoming();
+    // Songs that were never checked (detection was off) are checked now; a flagged current
+    // song is skipped and flagged upcoming songs are dropped from the queue.
+    const after = playerStoreApi.getState();
+    if (current && current.id) this.queueAiChecks([current]);
+    const upcoming = after.queue.slice(after.currentIndex + 1, after.currentIndex + 11);
+    if (upcoming.length > 0) this.queueAiChecks(upcoming);
+  }
+
+  /** Called when a song is marked Not Interested: drops such songs from auto queues. */
+  public dropNotInterested(): void {
+    if (this.parkedGuest) return;
+    const state = playerStoreApi.getState();
+    const context = state.playbackContext;
+    if (
+      !isRadioQueue(context) &&
+      !isDailyMixQueue(context) &&
+      !isWaveQueue(context)
+    ) {
+      return;
+    }
+    const entries = usePersonalizationStore.getState().notInterested;
+    const filtered = state.queue.filter(
+      (entry, index) =>
+        index <= state.currentIndex || !isNotInterested(entry, entries),
+    );
+    if (filtered.length !== state.queue.length) {
+      state.setQueue(filtered);
+      this.preloadUpcomingTrack(playerStoreApi.getState());
+    }
+  }
+
+  /** Removes upcoming songs detected as AI from the queue without touching the playing song. */
+  private dropAiBlockedUpcoming(): void {
+    if (this.parkedGuest) return;
+    const state = playerStoreApi.getState();
+    const filtered = state.queue.filter(
+      (entry, index) => index <= state.currentIndex || !isAiHiddenNow(entry),
+    );
+    if (filtered.length !== state.queue.length) {
+      state.setQueue(filtered);
+      this.preloadUpcomingTrack(playerStoreApi.getState());
+    }
   }
 
   private bindRuntimeHandlers(): void {
@@ -777,7 +888,31 @@ class PlayerEngine {
     keepExistingQueue?: boolean,
   ): Promise<void> => {
     if (this.rejectWhileFollowing()) return;
+    // A saved AI result is read synchronously: a flagged song never starts and nothing waits for checks.
+    if (isAiHiddenNow(track)) {
+      const translate = translatorFor(readLocaleCode());
+      appendLog("yellow", "playback", `blocked "${track.title}": detected as AI`);
+      notifyToast(translate("player.ai_detected_blocked_toast"), "info");
+      return;
+    }
     const stateStore = playerStoreApi.getState();
+
+    // Songs detected as AI never enter the queue; the clicked song keeps its place.
+    if (entryQueue && entryQueue.some((item) => isAiHiddenNow(item))) {
+      const filteredQueue: AudioItem[] = [];
+      let removedBefore = 0;
+      entryQueue.forEach((item, index) => {
+        if (isAiHiddenNow(item)) {
+          if (queuePosition === undefined || index < queuePosition) removedBefore += 1;
+          return;
+        }
+        filteredQueue.push(item);
+      });
+      entryQueue = filteredQueue;
+      if (queuePosition !== undefined) {
+        queuePosition = Math.max(0, queuePosition - removedBefore);
+      }
+    }
 
     // Upcoming album tracks that are not released yet never enter the queue.
     const playable = withoutUnavailable(
@@ -855,6 +990,7 @@ class PlayerEngine {
     stateStore.setStatus("loading", null);
 
     if (runtimeRef) void runtimeRef.loadAndPlay(chosen);
+    this.queueAiChecks([chosen]);
     this.extendQueueWhenDue(run, chosen.id, activeIndex, ordered.length);
   };
 
@@ -866,6 +1002,26 @@ class PlayerEngine {
   ): Promise<void> => {
     if (this.rejectWhileFollowing()) return;
     if (!entries || entries.length === 0) return;
+
+    // Songs detected as AI never enter a shuffled queue.
+    if (entries.some((entry) => isAiHiddenNow(entry))) {
+      const anchorTrack = initialIndex !== undefined ? entries[initialIndex] : undefined;
+      const filteredEntries: AudioItem[] = [];
+      let removedBefore = 0;
+      entries.forEach((entry, index) => {
+        if (isAiHiddenNow(entry)) {
+          if (initialIndex === undefined || index < initialIndex) removedBefore += 1;
+          return;
+        }
+        filteredEntries.push(entry);
+      });
+      entries = filteredEntries;
+      if (entries.length === 0) return;
+      if (initialIndex !== undefined) {
+        const moved = anchorTrack ? entries.indexOf(anchorTrack) : -1;
+        initialIndex = moved >= 0 ? moved : Math.max(0, initialIndex - removedBefore);
+      }
+    }
 
     if (entries.some((entry) => entry.unavailable)) {
       const anchor =
@@ -925,6 +1081,7 @@ class PlayerEngine {
     stateStore.setStatus("loading", null);
 
     if (runtimeRef) void runtimeRef.loadAndPlay(anchor);
+    this.queueAiChecks([anchor]);
     this.extendQueueWhenDue(run, anchor.id, 0, arrangement.length);
   };
 
@@ -988,9 +1145,11 @@ class PlayerEngine {
     }
 
     if (run !== this.playRun) return { ok: false };
-    const waveQueue = fetchedTracks
-      .map(toTrackModel)
-      .filter((item) => !isHiddenQueueItem(item));
+    const waveQueue = filterRecommendedQueue(
+      fetchedTracks
+        .map(toTrackModel)
+        .filter((item) => !isHiddenQueueItem(item)),
+    );
     const initialTrack = waveQueue[0];
     if (!initialTrack) return { ok: false };
 
@@ -1007,6 +1166,7 @@ class PlayerEngine {
     stateStore.setDuration(initialTrack.durationMs ?? 0);
     stateStore.setStatus("loading", null);
     if (runtimeRef) void runtimeRef.loadAndPlay(initialTrack);
+    this.queueAiChecks(waveQueue.slice(0, 12));
     appendLog(
       "green",
       "radio",
@@ -1042,13 +1202,16 @@ class PlayerEngine {
         k: RADIO_BATCH_SIZE - 1,
       });
       if (run !== this.playRun) return;
-      const extraTracks = radioResponse.items
-        .map(toTrackModel)
-        .filter((item) => item.id !== track.id && !isHiddenQueueItem(item));
+      const extraTracks = filterRecommendedQueue(
+        radioResponse.items
+          .map(toTrackModel)
+          .filter((item) => item.id !== track.id && !isHiddenQueueItem(item)),
+      );
       if (extraTracks.length === 0) return;
 
       const latest = playerStoreApi.getState();
       latest.setQueue([track, ...extraTracks]);
+      this.queueAiChecks(extraTracks.slice(0, 8));
       const previewText = extraTracks
         .slice(0, 3)
         .map(describeRadioTrack)
@@ -1073,7 +1236,8 @@ class PlayerEngine {
 
     const filtered = stateStore.queue.filter(
       (entry, index) =>
-        index <= stateStore.currentIndex || !isHiddenQueueItem(entry),
+        index <= stateStore.currentIndex ||
+        (!isHiddenQueueItem(entry) && !isAiHiddenNow(entry)),
     );
     if (filtered.length !== stateStore.queue.length) {
       stateStore.setQueue(filtered);
@@ -1133,8 +1297,21 @@ class PlayerEngine {
   public async skipNext(autoEnded = false): Promise<void> {
     // While following, the host's next update decides what plays, including when a song ends.
     if (this.parkedGuest) return;
+    this.dropAiBlockedUpcoming();
     const stateStore = playerStoreApi.getState();
-    const nextIndex = nextQueueIndex(stateStore, autoEnded);
+    let nextIndex = nextQueueIndex(stateStore, autoEnded);
+    // Step over any upcoming song already known to be AI instead of starting it.
+    for (let guard = 0; nextIndex !== null && guard < 500; guard += 1) {
+      const candidate = stateStore.queue[nextIndex];
+      if (!candidate || !isAiHiddenNow(candidate)) break;
+      const probe = { ...playerStoreApi.getState(), currentIndex: nextIndex };
+      const following = nextQueueIndex(probe, true);
+      if (following === null || following === nextIndex) {
+        nextIndex = null;
+        break;
+      }
+      nextIndex = following;
+    }
     const radioNeedsRefill =
       nextIndex === null &&
       isRadioQueue(stateStore.playbackContext) &&
@@ -1431,6 +1608,7 @@ class PlayerEngine {
   public addToQueue(track: AudioItem): void {
     if (this.rejectWhileFollowing()) return;
     if (track.unavailable) return; // unreleased tracks are skipped
+    if (isAiHiddenNow(track)) return; // AI-detected songs never enter the queue
 
     this.drainShuffleRemainder();
     const stateStore = playerStoreApi.getState();
@@ -1440,12 +1618,14 @@ class PlayerEngine {
       master.push(track);
     }
     if (stateStore.shuffle) this.linearTail.push(track);
+    this.queueAiChecks([track]);
     this.preloadUpcomingTrack(stateStore);
   }
 
   public playNext(track: AudioItem): void {
     if (this.rejectWhileFollowing()) return;
     if (track.unavailable) return; // unreleased tracks are skipped
+    if (isAiHiddenNow(track)) return; // AI-detected songs never enter the queue
 
     const stateStore = playerStoreApi.getState();
     const queue = stateStore.queue;
@@ -1476,6 +1656,7 @@ class PlayerEngine {
       }
     }
     if (stateStore.shuffle) this.linearTail.unshift(track);
+    this.queueAiChecks([track]);
     this.preloadUpcomingTrack(stateStore);
   }
 
@@ -2139,11 +2320,13 @@ class PlayerEngine {
     if (!radio && !canAutoplaySimilar(after)) return;
 
     const alreadyQueued = new Set(after.queue.map((entry) => entry.id));
-    const newTracks = fetchedTracks
-      .map(toTrackModel)
-      .filter(
-        (entry) => !alreadyQueued.has(entry.id) && !isHiddenQueueItem(entry),
-      );
+    const newTracks = filterRecommendedQueue(
+      fetchedTracks
+        .map(toTrackModel)
+        .filter(
+          (entry) => !alreadyQueued.has(entry.id) && !isHiddenQueueItem(entry),
+        ),
+    );
     if (newTracks.length === 0) return;
 
     const previewText = newTracks
@@ -2156,6 +2339,7 @@ class PlayerEngine {
       `appending ${newTracks.length} tracks from ${formatRadioSource(stationSource)} (history=${visitedIds.length}): [${previewText}]`,
     );
     after.setQueue([...after.queue, ...newTracks]);
+    this.queueAiChecks(newTracks.slice(0, 10));
     this.preloadUpcomingTrack(after);
   }
 
@@ -2187,6 +2371,15 @@ class PlayerEngine {
     const pairKey = `${activeId}->${next.id}`;
     if (this.preloadPairKey === pairKey) return;
     this.preloadPairKey = pairKey;
+
+    // Check the next few queue songs ahead in the background.
+    const lookaheadStart = hasNextSlot ? currentIndex + 1 : 0;
+    const lookahead: AudioItem[] = [];
+    for (let offset = 0; offset < 3 && lookaheadStart + offset < queue.length; offset += 1) {
+      const candidate = queue[lookaheadStart + offset];
+      if (candidate) lookahead.push(candidate);
+    }
+    this.queueAiChecks(lookahead);
 
     if (next.coverUrl) void warmCoverArt(next.coverUrl);
     if (!isLocalTrack(next.id)) {

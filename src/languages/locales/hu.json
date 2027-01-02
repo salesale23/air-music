@@ -230,7 +230,15 @@
     "tracks_other": "{count} dal",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Hibás"
+    "buggy": "Hibás",
+    "not_interested": "Nem érdekel",
+    "not_interested_done": "Megjegyezve",
+    "not_interested_hint": "Kevesebb ilyen zenét fogunk mutatni.",
+    "mark_as_ai": "Megjelölés AI-ként",
+    "mark_as_ai_done": "AI-ként megjelölve",
+    "mark_as_ai_hint": "AI-ként elrejtve. Ugyanazon feltöltő dalai is elrejtve.",
+    "mark_remaining_ai": "A maradékok megjelölése AI-ként",
+    "mark_remaining_ai_done": "A maradék dalok AI-ként megjelölve"
   },
   "home": {
     "speedDial": "Gyorsválasztó",
@@ -839,7 +847,9 @@
     "holding_pattern_no_track": "Először indíts el egy dalt.",
     "holding_pattern_too_short": "Ez a dal túl rövid egy rész ismétléséhez.",
     "holding_pattern_start_first": "Először állíts be egy kezdőpontot.",
-    "holding_pattern_end_too_early": "A végnek legalább egy másodperccel a kezdet után kell lennie."
+    "holding_pattern_end_too_early": "A végnek legalább egy másodperccel a kezdet után kell lennie.",
+    "ai_skipped_toast": "Kihagyva: AI-ként észlelve.",
+    "ai_detected_blocked_toast": "Ez a dal AI-ként lett észlelve. A lejátszáshoz kapcsold ki az AI-felismerést a Beállításokban."
   },
   "playlist": {
     "cover": {
@@ -949,7 +959,8 @@
       "overlay": "Lebegő lejátszó",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Adatvédelem"
+      "privacy": "Adatvédelem",
+      "filtering": "Szűrés"
     },
     "playback": {
       "description": "Lejátszási sor, kattintási műveletek és hangkimenet."
@@ -1706,6 +1717,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "AI-felismerés",
+      "description": "Elrejti és kihagyja a 2023-ban vagy később megjelent, egyértelműen AI-generált dalokat. Csak metaadatok — a hangot soha nem elemezzük."
+    },
+    "filtering": {
+      "description": "AI-felismerés és a nem kívánt ajánlott dalok.",
+      "section_detection": "AI-felismerés",
+      "hidden_ai": {
+        "title": "Elrejtett AI-dalok",
+        "empty": "Nincs elrejtett dal.",
+        "wrong": "Téves felismerés"
+      },
+      "not_interested": {
+        "title": "Nem érdekel",
+        "empty": "Nincs „Nem érdekel” jelölésű dal.",
+        "remove": "Eltávolítás"
+      },
+      "ai_artists": {
+        "title": "Beépített AI-előadólista",
+        "description": "Ezeknek az ismert AI-projekteknek a dalait automatikusan felismerjük."
+      },
+      "reason": {
+        "artist": "Ismert AI-előadó",
+        "source-tag": "AI-forráscímke",
+        "title": "A cím AI-t említ",
+        "channel": "AI-csatorna",
+        "description": "A leírás AI-t említ",
+        "mixed": "AI-ként észlelve",
+        "old-release": "2023 előtt megjelent",
+        "clean": "Nincs AI-jel",
+        "manual": "AI-ként megjelölve"
+      },
+      "ai_uploaders": {
+        "marked_title": "Az általad letiltott feltöltők"
+      }
     }
   },
   "toast": {

@@ -231,7 +231,15 @@
     "song": "Song",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Com bugs"
+    "buggy": "Com bugs",
+    "not_interested": "Não tenho interesse",
+    "not_interested_done": "Anotado",
+    "not_interested_hint": "Mostraremos menos músicas como esta.",
+    "mark_as_ai": "Marcar como IA",
+    "mark_as_ai_done": "Marcado como IA",
+    "mark_as_ai_hint": "Ocultado como IA. Músicas do mesmo enviador também são ocultadas.",
+    "mark_remaining_ai": "Marcar restantes como IA",
+    "mark_remaining_ai_done": "Músicas restantes marcadas como IA"
   },
   "home": {
     "speedDial": "Acesso rápido",
@@ -840,7 +848,9 @@
     "holding_pattern_no_track": "Toque uma música primeiro.",
     "holding_pattern_too_short": "Esta música é curta demais para repetir um trecho.",
     "holding_pattern_start_first": "Defina um ponto de início primeiro.",
-    "holding_pattern_end_too_early": "O fim precisa ficar pelo menos um segundo depois do início."
+    "holding_pattern_end_too_early": "O fim precisa ficar pelo menos um segundo depois do início.",
+    "ai_skipped_toast": "Pulada: detectada como IA.",
+    "ai_detected_blocked_toast": "Esta música foi detectada como IA. Desative a detecção de IA nas Configurações para reproduzi-la."
   },
   "playlist": {
     "cover": {
@@ -938,7 +948,8 @@
       "overlay": "Overlay",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Privacidade"
+      "privacy": "Privacidade",
+      "filtering": "Filtros"
     },
     "playback": {
       "description": "Comportamento da fila, ações de clique e saída de áudio."
@@ -1721,6 +1732,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Detecção de IA",
+      "description": "Oculta e pula músicas lançadas em 2023 ou depois claramente geradas por IA. Apenas metadados — o áudio nunca é analisado."
+    },
+    "filtering": {
+      "description": "Detecção de IA e músicas que você não quer recomendadas.",
+      "section_detection": "Detecção de IA",
+      "hidden_ai": {
+        "title": "Músicas de IA ocultas",
+        "empty": "Nenhuma música oculta.",
+        "wrong": "Detecção errada"
+      },
+      "not_interested": {
+        "title": "Não tenho interesse",
+        "empty": "Nenhuma música marcada como sem interesse.",
+        "remove": "Remover"
+      },
+      "ai_artists": {
+        "title": "Lista integrada de artistas de IA",
+        "description": "Músicas destes projetos de IA conhecidos são detectadas automaticamente."
+      },
+      "reason": {
+        "artist": "Artista de IA conhecido",
+        "source-tag": "Tag de origem IA",
+        "title": "Título menciona IA",
+        "channel": "Canal de IA",
+        "description": "Descrição menciona IA",
+        "mixed": "Detectada como IA",
+        "old-release": "Lançada antes de 2023",
+        "clean": "Sem sinais de IA",
+        "manual": "Marcado como IA"
+      },
+      "ai_uploaders": {
+        "marked_title": "Enviadores que você bloqueou"
+      }
     }
   },
   "toast": {

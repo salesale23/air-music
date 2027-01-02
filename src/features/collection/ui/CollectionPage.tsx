@@ -35,12 +35,18 @@ import {
   DropdownMenu as Menu,
   PAGE_LAYERS_CLASS as PAGE_LAYERS,
   Reveal,
+  showToast,
 } from "@/shared/ui";
 import { RdIcon } from "@/shared/ui/rd-icons/RdIcon";
 import { HistoryNavIsland } from "@/widgets/header/ui/HistoryNavIsland";
 import type { Track as TrackInfo } from "@/shared/types";
 import { useTranslation as useTr } from "@/languages";
 import { useModalStore as useModals } from "@/features/library";
+import {
+  scheduleAiChecks,
+  useAiHiddenChecker,
+  usePersonalizationStore,
+} from "@/features/personalization";
 import { openShare as launchShare } from "@/features/share/store/shareStore";
 import { useExternalItems as useSavedItems } from "@/features/library/hooks";
 import { useCollection as useCollectionQuery } from "../hooks/useCollection";
@@ -422,11 +428,18 @@ function CollectionScreen() {
   const ordering = useSortModel(collection?.tracks ?? EMPTY_TRACKS, orderKey);
   const orderedTracks = ordering.sorted;
   const finder = useSearchModel(orderedTracks, orderKey);
-  const rows = useMem(
-    () =>
-      finder.matches ?? orderedTracks.map((track, index) => ({ track, index })),
-    [finder.matches, orderedTracks],
-  );
+  const isHiddenAi = useAiHiddenChecker();
+  const aiDetection = usePersonalizationStore((state) => state.aiDetection);
+  // Songs in this collection are checked in the background; flagged ones drop out live.
+  useEff(() => {
+    if (orderedTracks.length > 0) scheduleAiChecks(orderedTracks);
+  }, [orderedTracks, aiDetection]);
+  const rows = useMem(() => {
+    const base =
+      finder.matches ?? orderedTracks.map((track, index) => ({ track, index }));
+    // AI-detected songs, hand-marked songs and songs by marked artists stay saved but hidden.
+    return base.filter((row) => !isHiddenAi(row.track));
+  }, [finder.matches, orderedTracks, isHiddenAi]);
   // release order is kept for album numbers regardless of the active sort
   const trackNumbers = useMem(() => {
     const map = new Map<string, number>();
@@ -444,6 +457,22 @@ function CollectionScreen() {
 
   const { toast: notify } = useNotifier();
   const [queueFlash, setQueueFlash] = useS(false);
+
+  // One click hides every song still shown in this playlist as AI (and blocks their uploaders too).
+  const markRemainingAsAi = useCb(() => {
+    const remaining = rows.map((row) => row.track);
+    if (remaining.length === 0) return;
+    const store = usePersonalizationStore.getState();
+    const undo = store.markTracksAsAi(remaining);
+    showToast(tr("common.mark_remaining_ai_done"), "checkmark", {
+      description: tr("common.mark_as_ai_hint"),
+      action: {
+        label: tr("common.undo"),
+        onClick: () => usePersonalizationStore.getState().undoMarkAi(undo),
+      },
+    });
+    engine.applyAiDetectionChange();
+  }, [rows, tr]);
 
   function playAll() {
     if (!collection || orderedTracks.length === 0) return;
@@ -709,6 +738,21 @@ function CollectionScreen() {
                           {tr("common.add_to_queue")}
                         </span>
                       </button>
+                      {aiDetection &&
+                        entryKind === "playlist" &&
+                        rows.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={markRemainingAsAi}
+                            title={tr("common.mark_remaining_ai")}
+                            className={COL_GHOST_PILL_CLASS}
+                          >
+                            <RdIcon name="auto_awesome" size={18} />
+                            <span className={CLIP_TEXT}>
+                              {tr("common.mark_remaining_ai")}
+                            </span>
+                          </button>
+                        )}
                       <SortMenu
                         sort={ordering}
                         disabled={trackCount < 2}

@@ -231,7 +231,15 @@
     "song": "Song",
     "artist": "Artist",
     "playlist": "Playlist",
-    "buggy": "Buggy"
+    "buggy": "Buggy",
+    "not_interested": "İlgilenmiyorum",
+    "not_interested_done": "Not edildi",
+    "not_interested_hint": "Bunun gibi müzikleri daha az göstereceğiz.",
+    "mark_as_ai": "Yapay zekâ olarak işaretle",
+    "mark_as_ai_done": "Yapay zekâ olarak işaretlendi",
+    "mark_as_ai_hint": "Yapay zekâ olarak gizlendi. Aynı yükleyicinin şarkıları da gizlenir.",
+    "mark_remaining_ai": "Kalanları yapay zekâ olarak işaretle",
+    "mark_remaining_ai_done": "Kalan şarkılar yapay zekâ olarak işaretlendi"
   },
   "home": {
     "speedDial": "Hızlı erişim",
@@ -840,7 +848,9 @@
     "holding_pattern_no_track": "Önce bir şarkı çal.",
     "holding_pattern_too_short": "Bu şarkı bir bölümü döngüye almak için çok kısa.",
     "holding_pattern_start_first": "Önce bir başlangıç noktası ayarla.",
-    "holding_pattern_end_too_early": "Bitiş, başlangıçtan en az bir saniye sonra olmalı."
+    "holding_pattern_end_too_early": "Bitiş, başlangıçtan en az bir saniye sonra olmalı.",
+    "ai_skipped_toast": "Atlandı: yapay zekâ olarak algılandı.",
+    "ai_detected_blocked_toast": "Bu şarkı yapay zekâ olarak algılandı. Çalmak için Ayarlar'dan yapay zekâ algılamayı kapatın."
   },
   "playlist": {
     "cover": {
@@ -938,7 +948,8 @@
       "overlay": "Katman",
       "discord": "Discord RPC",
       "youtube": "YouTube",
-      "privacy": "Gizlilik"
+      "privacy": "Gizlilik",
+      "filtering": "Filtreleme"
     },
     "playback": {
       "description": "Sıra davranışı, tıklama eylemleri ve ses çıkışı."
@@ -1721,6 +1732,42 @@
     "romanized_lyrics": {
       "title": "Romanized lyrics",
       "description": "Show Latin transliteration under lines in Japanese, Korean, Chinese, Cyrillic and other scripts."
+    },
+    "ai_detection": {
+      "title": "Yapay zekâ algılama",
+      "description": "2023 veya sonrasında çıkan ve açıkça yapay zekâ üretimi olan şarkıları gizler ve atlar. Yalnızca üst veriler — ses asla analiz edilmez."
+    },
+    "filtering": {
+      "description": "Yapay zekâ algılama ve önerilmesini istemediğiniz şarkılar.",
+      "section_detection": "Yapay zekâ algılama",
+      "hidden_ai": {
+        "title": "Gizlenen yapay zekâ şarkıları",
+        "empty": "Gizlenen şarkı yok.",
+        "wrong": "Yanlış algılama"
+      },
+      "not_interested": {
+        "title": "İlgilenmiyorum",
+        "empty": "İlgilenmiyorum olarak işaretlenen şarkı yok.",
+        "remove": "Kaldır"
+      },
+      "ai_artists": {
+        "title": "Yerleşik yapay zekâ sanatçı listesi",
+        "description": "Bu bilinen yapay zekâ projelerinin şarkıları otomatik olarak algılanır."
+      },
+      "reason": {
+        "artist": "Bilinen yapay zekâ sanatçısı",
+        "source-tag": "Yapay zekâ kaynak etiketi",
+        "title": "Başlıkta yapay zekâ geçiyor",
+        "channel": "Yapay zekâ kanalı",
+        "description": "Açıklamada yapay zekâ geçiyor",
+        "mixed": "Yapay zekâ olarak algılandı",
+        "old-release": "2023'ten önce çıktı",
+        "clean": "Yapay zekâ izi yok",
+        "manual": "Yapay zekâ olarak işaretlendi"
+      },
+      "ai_uploaders": {
+        "marked_title": "Engellediğiniz yükleyiciler"
+      }
     }
   },
   "toast": {

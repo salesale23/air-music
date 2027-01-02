@@ -1,3 +1,4 @@
+mod account_data;
 mod auth;
 mod compositor;
 mod discord;
@@ -203,6 +204,11 @@ async fn dispatch(app: &AppHandle, state: &AppState, sender: &str, route: &str, 
     }
     if route.starts_with("discord:") {
         if let Some(result) = discord::route(state, route, args) {
+            return result;
+        }
+    }
+    if route.starts_with("account-data:") {
+        if let Some(result) = account_data::account_route(route, args) {
             return result;
         }
     }

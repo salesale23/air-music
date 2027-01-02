@@ -17,6 +17,7 @@ import { useAuthStore } from "@/features/auth";
 import {
   AccountTab,
   PlaybackTab,
+  FilteringTab,
   ShortcutsTab,
   AppearanceTab,
   StorageTab,
@@ -33,6 +34,7 @@ type Translate = (key: string) => string;
 type TabId =
   | "Account"
   | "Playback"
+  | "Filtering"
   | "Shortcuts"
   | "Overlay"
   | "Discord"
@@ -77,6 +79,7 @@ interface ClickStreak {
 const TAB_ICONS: Record<TabId, RdIconName> = {
   Account: "person",
   Playback: "play_circle",
+  Filtering: "filter_list",
   Shortcuts: "keyboard",
   Overlay: "picture_in_picture_alt",
   Discord: "sports_esports",
@@ -95,6 +98,10 @@ const TAB_TEXT_KEYS: Record<TabId, TabMeta> = {
   Playback: {
     labelKey: "settings.tabs.playback",
     descKey: "settings.playback.description",
+  },
+  Filtering: {
+    labelKey: "settings.tabs.filtering",
+    descKey: "settings.filtering.description",
   },
   Shortcuts: {
     labelKey: "settings.tabs.shortcuts",
@@ -130,7 +137,7 @@ const TAB_IDS = Object.keys(TAB_TEXT_KEYS) as TabId[];
 
 const TAB_GROUPS: TabGroup[] = [
   { labelKey: "account", ids: ["Account"] },
-  { labelKey: "player", ids: ["Playback", "Shortcuts"] },
+  { labelKey: "player", ids: ["Playback", "Filtering", "Shortcuts"] },
   { labelKey: "interface", ids: ["Appearance", "Overlay"] },
   { labelKey: "integrations", ids: ["Youtube", "Discord"] },
   { labelKey: "application", ids: ["Storage", "About", "Help"] },
@@ -148,6 +155,10 @@ function settingItem(
 }
 
 const SETTING_ITEMS: SettingItem[] = [
+  settingItem("Filtering", "settings.ai_detection.title", "settings.ai_detection.description"),
+  settingItem("Filtering", "settings.filtering.not_interested.title"),
+  settingItem("Filtering", "settings.filtering.hidden_ai.title"),
+  settingItem("Filtering", "settings.filtering.ai_artists.title"),
   settingItem("Account", "settings.account.email.title"),
   settingItem("Account", "settings.account.password.title"),
   settingItem("Account", "settings.account.devices.title"),
@@ -426,6 +437,7 @@ const HEADER_SHIFT_PX = 14;
 const TAB_CONTENT: Record<TabId, (context: TabContext) => ReactNode> = {
   Account: ({ searchQuery }) => <AccountTab searchQuery={searchQuery} />,
   Playback: ({ searchQuery }) => <PlaybackTab searchQuery={searchQuery} />,
+  Filtering: ({ searchQuery }) => <FilteringTab searchQuery={searchQuery} />,
   Shortcuts: ({ searchQuery }) => <ShortcutsTab searchQuery={searchQuery} />,
   Overlay: ({ searchQuery }) => <OverlayTab searchQuery={searchQuery} />,
   Discord: ({ searchQuery }) => <DiscordTab searchQuery={searchQuery} />,

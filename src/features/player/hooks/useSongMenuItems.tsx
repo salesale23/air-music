@@ -10,6 +10,7 @@ import {
   LuEraser,
   LuEyeOff,
   LuUserX,
+  LuSparkles,
 } from "react-icons/lu";
 // oxlint-disable-next-line no-unused-vars
 import { ShareForwardLine } from "@mingcute/react";
@@ -37,6 +38,8 @@ import {
 } from "../store/hiddenStore";
 import { useSharedAirStore } from "@/features/shared-air/store/sharedAirStore";
 import { sharedAirResultKey } from "@/features/shared-air/lib/sharedAirMessages";
+import { usePersonalizationStore } from "@/features/personalization";
+import { clientCatalog } from "@/shared/api/clientCatalog";
 
 const CLOUD_ONLY_ITEMS = new Set([
   "start-radio",
@@ -321,6 +324,75 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
             duration,
             playlists: playlistsData?.playlists ?? [],
           });
+        },
+      ),
+      menuEntry(
+        "not-interested",
+        tr("common.not_interested"),
+        <LuUserX size={15} />,
+        () => {
+          if (!id) return;
+          const now = Date.now();
+          const trackId = id;
+          const store = usePersonalizationStore.getState();
+          store.addNotInterested({
+            id: trackId,
+            title,
+            artist: artist || artists,
+            ...(artistId ? { artistId } : {}),
+            at: now,
+          });
+          showToast(tr("common.not_interested_done"), "checkmark", {
+            description: tr("common.not_interested_hint"),
+            action: {
+              label: tr("common.undo"),
+              onClick: () =>
+                usePersonalizationStore.getState().removeNotInterested(trackId),
+            },
+          });
+          playerEngine.dropNotInterested();
+          // Best effort: learn the song's genre/tags in the background to show less similar music.
+          if (!isLocalTrackId(trackId)) {
+            void clientCatalog
+              .getTrack(trackId)
+              .then((details) => {
+                const info = details as { genre?: string; tags?: string[] };
+                const genre = typeof info.genre === "string" ? info.genre : undefined;
+                const tags = Array.isArray(info.tags) ? info.tags : undefined;
+                if (!genre && (!tags || tags.length === 0)) return;
+                const latest = usePersonalizationStore
+                  .getState()
+                  .notInterested.find((entry) => entry.id === trackId);
+                if (!latest) return;
+                usePersonalizationStore.getState().addNotInterested({
+                  ...latest,
+                  ...(latest.genre ? {} : genre ? { genre } : {}),
+                  ...(latest.tags && latest.tags.length > 0 ? {} : tags && tags.length > 0 ? { tags } : {}),
+                });
+              })
+              .catch(() => undefined);
+          }
+        },
+      ),
+      menuEntry(
+        "mark-as-ai",
+        tr("common.mark_as_ai"),
+        <LuSparkles size={15} />,
+        () => {
+          if (!id) return;
+          const store = usePersonalizationStore.getState();
+          // Marks the song as AI and blocks its uploader with it, so every song from that
+          // channel/account is hidden too. One undo reverts both.
+          const undo = store.markTracksAsAi([{ id }]);
+          showToast(tr("common.mark_as_ai_done"), "checkmark", {
+            description: tr("common.mark_as_ai_hint"),
+            action: {
+              label: tr("common.undo"),
+              onClick: () =>
+                usePersonalizationStore.getState().undoMarkAi(undo),
+            },
+          });
+          playerEngine.applyAiDetectionChange();
         },
       ),
       ...hideItems(),

@@ -125,6 +125,10 @@ export interface AirElectronApi {
     get: (accountKey: string) => Promise<{ cachedSongs: unknown[]; likedSongs: unknown[]; playlists: unknown[]; homeFeed?: unknown } | null>;
     set: (accountKey: string, payload: { cachedSongs?: unknown; likedSongs?: unknown; playlists?: unknown; homeFeed?: unknown }) => Promise<{ ok: boolean }>;
   };
+  accountData?: {
+    get: (accountKey: string) => Promise<unknown>;
+    set: (accountKey: string, data: unknown) => Promise<{ ok: boolean }>;
+  };
   youtubeAuthSession?: {
     get: () => PersistedAuthSession | null;
     set: (pendingSession: SessionTokensInput) => Promise<PersistedAuthSession | null>;
@@ -473,6 +477,10 @@ const bridgeApi: AirElectronApi = {
   localCache: {
     get: (accountKey) => call("local-cache:get", accountKey),
     set: (accountKey, payload) => call("local-cache:set", accountKey, payload),
+  },
+  accountData: {
+    get: (accountKey) => call("account-data:get", accountKey),
+    set: (accountKey, data) => call("account-data:set", accountKey, data),
   },
   youtubeAuthSession: {
     get: () => boot.youtubeAuthSession ?? null,
